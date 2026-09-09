@@ -4,12 +4,12 @@ Security reports are welcome and should be handled responsibly.
 
 ## Supported Versions
 
-NexRhythm is currently in pre-release development.
+NexRhythm is currently in public beta.
 
 Security fixes are focused on:
 
 - the current `main` branch; and
-- the latest published release once public releases begin.
+- the latest published release.
 
 Older development snapshots are not guaranteed to receive security updates.
 

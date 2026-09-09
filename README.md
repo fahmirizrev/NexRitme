@@ -142,9 +142,11 @@ adb shell monkey -p com.nexrhythm.app -c android.intent.category.LAUNCHER 1
 
 ## Installation
 
-A public APK will be provided with the first public release.
+The current public beta is **v0.1.0-beta**.
 
-Until then, NexRhythm can be built and installed from source using the commands above.
+Download the signed APK and its SHA-256 checksum from [GitHub Releases](https://github.com/fahmirizrev/NexRhythm/releases).
+
+NexRhythm can also be built and installed from source using the commands above.
 
 ## Experimental / Deferred
 

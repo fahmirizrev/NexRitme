@@ -1,6 +1,21 @@
+# Local engineering workspace
+/notes/
+/prompt/
+/patches/
+
+# IDE
 /.idea/
 /nexrhythm_kotlin/.idea/
-/patches/output/
+
+# Common OS noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Common local secrets
+.env
+.env.*
+!.env.example
 
 # Release signing material
 *.jks
