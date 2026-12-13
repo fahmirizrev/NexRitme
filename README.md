@@ -173,6 +173,8 @@ It is not currently user-facing.
 
 Developed by **FRIZDEV**.
 
+For development and contributions, begin with [AGENTS.md](AGENTS.md) and follow the [engineering guide](GUIDE.md).
+
 ## License
 
 Copyright © 2026 FRIZDEV.
