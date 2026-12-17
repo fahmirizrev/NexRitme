@@ -32,6 +32,10 @@ Use Kotlin, Jetpack Compose, Material 3, the custom Android `AudioTrack` engine,
 - Avoid speculative refactoring and unnecessary abstraction. Require material justification for dependency changes.
 - Keep the authorized product scope and use consistent released terminology.
 
+## Development environment
+
+Use the canonical [NexDroid](https://github.com/fahmirizrev/NexDroid) Google Play API 36 x86_64 guest on Windows or Ubuntu, with independent OS-local userdata and native toolchains. The accepted debug build baseline uses JDK 21, Gradle 9.5.0, AGP 9.3.2 and Kotlin Compose 2.2.10; compile SDK 36.1, target 36 and min 26 remain unchanged. Build with the project wrapper on Windows or `nexdroid build nexrhythm` on Ubuntu, which synchronizes source to a native build mirror. On Ubuntu execute other authorized wrapper tasks in that synchronized native workspace, not the shared Windows build directories. Use `nexdroid install` with an authorized standalone APK on Ubuntu, and resolve the exact online ADB target before any device-specific operation. No product, timing, release or signing change is implied.
+
 ## Project verification
 
 Run the following checks as applicable from the verified Git repository root. The checkout location is HOST-local. The paths below are relative repository contracts.
