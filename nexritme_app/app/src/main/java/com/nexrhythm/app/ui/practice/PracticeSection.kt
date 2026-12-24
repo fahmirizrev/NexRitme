@@ -27,9 +27,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.nexrhythm.app.TimeSignature
+import com.nexrhythm.app.audio.TimeSignature
 import com.nexrhythm.app.ui.audio.SectionLabel
-import com.nexrhythm.app.ui.audio.syllablesFor
+import com.nexrhythm.app.audio.syllablesFor
 
 
 @Composable

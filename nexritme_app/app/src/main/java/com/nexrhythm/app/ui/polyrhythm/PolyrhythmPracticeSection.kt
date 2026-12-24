@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.nexrhythm.app.TimeSignature
+import com.nexrhythm.app.audio.TimeSignature
 import com.nexrhythm.app.ui.audio.SectionLabel
 
 

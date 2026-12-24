@@ -1,5 +1,9 @@
 package com.nexrhythm.app
 
+import com.nexrhythm.app.audio.ExerciseDirection
+import com.nexrhythm.app.audio.RhythmAudioTiming
+import com.nexrhythm.app.audio.TimeSignature
+
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

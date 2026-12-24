@@ -1,4 +1,4 @@
-package com.nexrhythm.app.ui.audio
+package com.nexrhythm.app.audio
 
 
 

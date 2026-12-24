@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.nexrhythm.app.GuideSoundMode
-import com.nexrhythm.app.MetronomeSoundMode
+import com.nexrhythm.app.audio.GuideSoundMode
+import com.nexrhythm.app.audio.MetronomeSoundMode
 
 
 @Composable
