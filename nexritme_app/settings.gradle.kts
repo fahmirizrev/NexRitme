@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NexRhythm"
+rootProject.name = "NexRitme"
 include(":app")

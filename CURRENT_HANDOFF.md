@@ -18,6 +18,18 @@ Reverse branching is already complete and published on `origin`: historical bran
 
 Work stops and reports a concise diff after each slice for USER validation. No commit or push without an explicit closeout instruction from the USER.
 
+## M02 slice sequence (in progress; slices 1–2 closed out)
+
+M02 is the behavior-preserving split milestone approved by the USER on 2026-12-24. Slices 1–2 were inspected, fixed (excess-import cleanup and handoff repair) and accepted by the USER on 2026-12-24, then closed out on explicit USER instruction. Verification at closeout: clean `test` + `assembleDebug` + `lintDebug` PASS with 54/54 tasks executed; device runtime was not run. Owning-document synchronization remains Slice 5. No slice beyond Slice 2 is accepted until the USER validates it.
+
+| Slice | Scope | Status |
+| --- | --- | --- |
+| Slice 1 | Update `app_name` in `strings.xml` to NexRitme, `rootProject.name` to NexRitme, `versionName` to `0.2.0-dev` (`versionCode` remains 1); delete ExampleUnitTest/ExampleInstrumentedTest templates | ACCEPTED by USER 2026-12-24 |
+| Slice 2 | Split `MainActivity.kt` per section into `ui/` (`TrainerScreen` as sole state owner, `MainActivity` reduced to entry point) | ACCEPTED by USER 2026-12-24 |
+| Slice 3 | Split `RhythmAudioEngine.kt` into `audio/`; move `syllablesFor` to the audio side so the engine no longer imports from `ui.audio` | NOT STARTED |
+| Slice 4 | USER decision gate: package/`applicationId`, theme rename, signing properties/secrets, Rhythm Analyzer fate | NOT STARTED |
+| Slice 5 | Synchronize docs and this handoff | NOT STARTED |
+
 ## Protected baseline and declared status
 
 - Released modes: Basic, My Exercise, Polyrhythm; BPM 40–240; time signature numerator 2–24 with denominators 2, 4, 8, 16; custom `AudioTrack` engine with 32 bundled WAV assets.
@@ -25,7 +37,7 @@ Work stops and reports a concise diff after each slice for USER validation. No c
 - Tap tempo is PROPOSED with no source implementation at `0179a7f`.
 - Rhythm Analyzer (`RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`) remains hidden and deferred; its fate is TBD by USER decision.
 - Odd-meter grouping remains deferred and is separate from basic time-signature support.
-- No application source, audio behavior, timing, UI, dependencies, signing configuration, tag or release was changed by Slice 1.
+- No application source, audio behavior, timing, UI, dependencies, signing configuration, tag or release was changed by M01 Slice 1.
 
 ## Leftovers and out-of-scope items
 
@@ -33,7 +45,7 @@ Work stops and reports a concise diff after each slice for USER validation. No c
 - Gradle signing properties `NEXRHYTHM_RELEASE_*` and GitHub Actions secrets `NEXRHYTHM_*` are deliberately unchanged in M01 and are recorded as signing leftovers; renaming requires separate authorization and CI secret migration.
 - Theme name `NexRhythmTheme`, launcher resource names and internal identifiers remain unchanged in M01.
 - Updating the external NexDroid project outside this repository is noted here but not performed in M01.
-- Display name in `strings.xml`, Gradle `rootProject.name`, and the GitHub repository name still say NexRhythm; renaming them belongs to M02 or a separate USER action.
+- Display name in `strings.xml` and Gradle `rootProject.name` now say NexRitme (M02 Slice 1, accepted 2026-12-24); package/`applicationId` rename remains a separate USER decision at the M02 Slice 4 gate.
 - The ignored local `notes/CURRENT_HANDOFF.md` is superseded by this root handoff; its historical evidence is preserved locally and is not active instruction.
 
 ## Evidence and verification

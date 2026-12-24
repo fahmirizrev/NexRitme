@@ -7,6 +7,7 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
+import com.nexrhythm.app.ui.audio.syllablesFor
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
