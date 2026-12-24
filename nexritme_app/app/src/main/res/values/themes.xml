@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.NexRhythm" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.NexRitme" parent="android:Theme.Material.Light.NoActionBar" />
 
-    <style name="Theme.NexRhythm.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.NexRitme.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">
-            @color/nexrhythm_splash_background
+            @color/nexritme_splash_background
         </item>
         <item name="windowSplashScreenAnimatedIcon">
             @mipmap/ic_launcher
         </item>
         <item name="postSplashScreenTheme">
-            @style/Theme.NexRhythm
+            @style/Theme.NexRitme
         </item>
     </style>
 </resources>

@@ -2,9 +2,11 @@
 
 [Tools](https://github.com/fahmirizrev/Tools) v4.1 is the universal USER–AI workflow authority. [GUIDE.md](GUIDE.md) governs NexRitme execution. The USER controls scope, acceptance and publication.
 
+Tools v4.2 governs: its README is the always-active work contract and its working-method skills in `skills/` load on demand. A chat AI has no HOST access and works by manual workflow, with mandatory `.inspect`/`.patch` transport for extensive or complex work; a terminal agent has direct HOST access and works by agent delegation. This document adds project contracts only; it does not copy or override Tools.
+
 ## Required reading
 
-- Follow the canonical reanchor and context-loading contract in [Tools AGENTS.md](https://github.com/fahmirizrev/Tools/blob/main/AGENTS.md), reading the canonical Tools v4.1 README in full and loading skills on demand.
+- Follow the canonical reanchor and context-loading contract in [Tools AGENTS.md](https://github.com/fahmirizrev/Tools/blob/main/AGENTS.md), reading the canonical Tools v4.2 README in full and loading skills on demand.
 - Read [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md), [README.md](README.md) and [GUIDE.md](GUIDE.md).
 - Read [document 00](docs/00_NEXRITME_DOCUMENTATION_GUIDE.md) and numbered documents 01–06 in full before dependent work.
 - Read ignored local `notes/` or `docs/history/` only for provenance or baseline comparison; they are not active instructions.

@@ -46,8 +46,8 @@ For device installation:
 ```powershell
 adb devices
 .\nexritme_app\gradlew.bat -p nexritme_app installDebug
-adb shell am force-stop com.nexrhythm.app
-adb shell monkey -p com.nexrhythm.app -c android.intent.category.LAUNCHER 1
+adb shell am force-stop com.nexritme.app
+adb shell monkey -p com.nexritme.app -c android.intent.category.LAUNCHER 1
 ```
 
 Runtime validation is expected when a change affects UI, audio, timing, interaction, or device behavior.

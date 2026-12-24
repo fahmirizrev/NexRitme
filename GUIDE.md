@@ -2,6 +2,8 @@
 
 ## Identity and workflow
 
+Tools v4.2 governs: its README is the always-active work contract and its working-method skills in `skills/` load on demand. A chat AI has no HOST access and works by manual workflow, with mandatory `.inspect`/`.patch` transport for extensive or complex work; a terminal agent has direct HOST access and works by agent delegation. This document adds project contracts only; it does not copy or override Tools.
+
 NexRitme is a released native Android rhythm trainer, rebranded from NexRhythm by explicit USER decision on 2026-12-24. The active application is `nexritme_app/`, implemented in Kotlin with Jetpack Compose, Material 3 and a custom `AudioTrack` engine. Resolve and verify the active Git checkout before working. Run project commands from that repository root.
 
 Follow [Tools](https://github.com/fahmirizrev/Tools) v4.1 for the universal workflow and authorization boundaries through its canonical README and skills.
@@ -22,7 +24,7 @@ Development is documentation-first and specification-driven. Establish accepted 
 
 ## Sources of truth
 
-Resolve NexRitme product intent and USER authorization according to Tools v4.1; active project documentation defines its owned product contracts, and `CURRENT_HANDOFF.md` records current state, not independent policy. Preserve accepted project decisions outside the changed scope.
+Resolve NexRitme product intent and USER authorization according to Tools v4.2; active project documentation defines its owned product contracts, and `CURRENT_HANDOFF.md` records current state, not independent policy. Preserve accepted project decisions outside the changed scope.
 
 For implementation facts, use the current repository and source, current terminal/build/test evidence, current runtime evidence, current screenshots and reports, active documentation assumptions, and historical development material, in that order. Match the evidence to the claim. Effective build and runtime behavior require direct evidence for the specific configuration or scenario. Local notes never override repository or source evidence.
 

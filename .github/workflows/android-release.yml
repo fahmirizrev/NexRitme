@@ -52,24 +52,24 @@ jobs:
       - name: Restore release keystore
         shell: bash
         env:
-          KEYSTORE_BASE64: ${{ secrets.NEXRHYTHM_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.NEXRITME_KEYSTORE_BASE64 }}
         run: |
           if [[ -z "${KEYSTORE_BASE64}" ]]; then
-            echo "NEXRHYTHM_KEYSTORE_BASE64 is not configured."
+            echo "NEXRITME_KEYSTORE_BASE64 is not configured."
             exit 1
           fi
 
           printf '%s' "${KEYSTORE_BASE64}" \
             | base64 --decode \
-            > "${RUNNER_TEMP}/nexrhythm-release.jks"
+            > "${RUNNER_TEMP}/nexritme-release.jks"
 
       - name: Test and build signed release APK
         working-directory: nexritme_app
         env:
-          ORG_GRADLE_PROJECT_NEXRHYTHM_RELEASE_STORE_FILE: ${{ runner.temp }}/nexrhythm-release.jks
-          ORG_GRADLE_PROJECT_NEXRHYTHM_RELEASE_STORE_PASSWORD: ${{ secrets.NEXRHYTHM_KEYSTORE_PASSWORD }}
-          ORG_GRADLE_PROJECT_NEXRHYTHM_RELEASE_KEY_ALIAS: ${{ secrets.NEXRHYTHM_KEY_ALIAS }}
-          ORG_GRADLE_PROJECT_NEXRHYTHM_RELEASE_KEY_PASSWORD: ${{ secrets.NEXRHYTHM_KEY_PASSWORD }}
+          ORG_GRADLE_PROJECT_NEXRITME_RELEASE_STORE_FILE: ${{ runner.temp }}/nexritme-release.jks
+          ORG_GRADLE_PROJECT_NEXRITME_RELEASE_STORE_PASSWORD: ${{ secrets.NEXRITME_KEYSTORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_NEXRITME_RELEASE_KEY_ALIAS: ${{ secrets.NEXRITME_KEY_ALIAS }}
+          ORG_GRADLE_PROJECT_NEXRITME_RELEASE_KEY_PASSWORD: ${{ secrets.NEXRITME_KEY_PASSWORD }}
         run: ./gradlew test assembleRelease --no-configuration-cache
 
       - name: Verify APK signature
@@ -145,4 +145,4 @@ jobs:
       - name: Remove temporary keystore
         if: always()
         shell: bash
-        run: rm -f "${RUNNER_TEMP}/nexrhythm-release.jks"
+        run: rm -f "${RUNNER_TEMP}/nexritme-release.jks"

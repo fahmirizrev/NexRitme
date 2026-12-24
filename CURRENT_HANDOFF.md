@@ -18,16 +18,16 @@ Reverse branching is already complete and published on `origin`: historical bran
 
 Work stops and reports a concise diff after each slice for USER validation. No commit or push without an explicit closeout instruction from the USER.
 
-## M02 slice sequence (in progress; slices 1–3 closed out)
+## M02 slice sequence (in progress; slices 1–4 closed out)
 
-M02 is the behavior-preserving split milestone approved by the USER on 2026-12-24. Slices 1–2 were inspected, fixed (excess-import cleanup and handoff repair) and accepted by the USER on 2026-12-24, then closed out on explicit USER instruction. Verification at closeout: clean `test` + `assembleDebug` + `lintDebug` PASS with 54/54 tasks executed; device runtime was not run. Owning-document synchronization remains Slice 5. Slice 3 was executed by the HOST agent, reviewer-inspected and accepted by the USER on 2026-12-25, then closed out on explicit USER instruction; verification was clean `test` + `assembleDebug` + `lintDebug` PASS with 54/54 tasks executed, device runtime not run. No slice beyond Slice 3 is accepted until the USER validates it.
+M02 is the behavior-preserving split milestone approved by the USER on 2026-12-24. Slices 1–2 were inspected, fixed (excess-import cleanup and handoff repair) and accepted by the USER on 2026-12-24, then closed out on explicit USER instruction. Verification at closeout: clean `test` + `assembleDebug` + `lintDebug` PASS with 54/54 tasks executed; device runtime was not run. Owning-document synchronization remains Slice 5. Slice 3 was executed by the HOST agent, reviewer-inspected and accepted by the USER on 2026-12-25, then closed out on explicit USER instruction; verification was clean `test` + `assembleDebug` + `lintDebug` PASS with 54/54 tasks executed, device runtime not run. Slice 4 passed the USER decision gate on 2026-12-25: package and `applicationId` renamed to `com.nexritme.app` (no upgrade continuity from `com.nexrhythm.app`, accepted by the USER), theme and internal identifiers renamed to NexRitme including user-visible text, signing properties and workflow secret references renamed to `NEXRITME_*` (the USER creates the new GitHub secrets himself before the next release), and the Rhythm Analyzer is promoted to a feature with implementation as its own milestone after M02, staying hidden until then. Slice 4 was executed by the HOST agent with two reviewer correction rounds, reviewer-inspected, verified with clean `test` + `assembleDebug` + `lintDebug` PASS at 54/54 tasks executed and debug APK `applicationId` proven as `com.nexritme.app`, accepted by the USER on 2026-12-25, then closed out on explicit USER instruction; device runtime was not run. The Tools v4.2 synchronization in `AGENTS.md`/`GUIDE.md` is kept in this slice by USER decision; remaining document inconsistency is Slice 5 work. No slice beyond Slice 4 is accepted until the USER validates it.
 
 | Slice | Scope | Status |
 | --- | --- | --- |
 | Slice 1 | Update `app_name` in `strings.xml` to NexRitme, `rootProject.name` to NexRitme, `versionName` to `0.2.0-dev` (`versionCode` remains 1); delete ExampleUnitTest/ExampleInstrumentedTest templates | ACCEPTED by USER 2026-12-24 |
 | Slice 2 | Split `MainActivity.kt` per section into `ui/` (`TrainerScreen` as sole state owner, `MainActivity` reduced to entry point) | ACCEPTED by USER 2026-12-24 |
 | Slice 3 | Split `RhythmAudioEngine.kt` into `audio/`; move `syllablesFor` to the audio side so the engine no longer imports from `ui.audio` | ACCEPTED by USER 2026-12-25 |
-| Slice 4 | USER decision gate: package/`applicationId`, theme rename, signing properties/secrets, Rhythm Analyzer fate | NOT STARTED |
+| Slice 4 | USER decision gate: package/`applicationId`, theme rename, signing properties/secrets, Rhythm Analyzer fate | ACCEPTED by USER 2026-12-25 |
 | Slice 5 | Synchronize docs and this handoff | NOT STARTED |
 
 ## Protected baseline and declared status

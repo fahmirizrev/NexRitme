@@ -4,13 +4,13 @@ plugins {
 }
 
 val releaseStoreFile =
-    providers.gradleProperty("NEXRHYTHM_RELEASE_STORE_FILE").orNull
+    providers.gradleProperty("NEXRITME_RELEASE_STORE_FILE").orNull
 val releaseStorePassword =
-    providers.gradleProperty("NEXRHYTHM_RELEASE_STORE_PASSWORD").orNull
+    providers.gradleProperty("NEXRITME_RELEASE_STORE_PASSWORD").orNull
 val releaseKeyAlias =
-    providers.gradleProperty("NEXRHYTHM_RELEASE_KEY_ALIAS").orNull
+    providers.gradleProperty("NEXRITME_RELEASE_KEY_ALIAS").orNull
 val releaseKeyPassword =
-    providers.gradleProperty("NEXRHYTHM_RELEASE_KEY_PASSWORD").orNull
+    providers.gradleProperty("NEXRITME_RELEASE_KEY_PASSWORD").orNull
 
 val hasReleaseSigning =
     listOf(
@@ -21,7 +21,7 @@ val hasReleaseSigning =
     ).all { !it.isNullOrBlank() }
 
 android {
-    namespace = "com.nexrhythm.app"
+    namespace = "com.nexritme.app"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.nexrhythm.app"
+        applicationId = "com.nexritme.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
