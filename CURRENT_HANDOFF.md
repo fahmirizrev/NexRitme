@@ -1,0 +1,45 @@
+# NexRitme — Current Handoff
+
+## Current direction
+
+The USER decided on 2026-12-24 to rebrand NexRhythm to NexRitme and to align this repository's documentation structure with NexPlay's numbered docs 00–06 and clean root template. M01 is a documentation, provenance and repository-structure milestone; application behavior is unchanged. Universal authority is `fahmirizrev/Tools` v4.1 at `d03e41ced8f42f5ca0ea4786c6a4cdd936685fc5`. Structural reference is NexPlay numbered docs 00–06. Source baseline is `main` at `0179a7f275010c195a17265a41941c226e6fe295`, clean at start of work.
+
+## Branching and versioning decision (LOCKED)
+
+Reverse branching is already complete and published on `origin`: historical branch `0.1.0-beta` and tag `v0.1.0-beta` point to the exact peeled commit `bff467b374bcd5c9ba60b1c006ca58e25ad16b2a`. `main` is the sole active development branch and carries NexRitme forward from `0179a7f`. Do not move, delete or rewrite the historical branch, tag, existing GitHub Release or signed v0.1.0-beta artifacts. See [document 06](docs/06_NEXRITME_TECHNICAL_SPECIFICATION.md#2-verify-versioning) for the technical contract.
+
+## M01 slice sequence
+
+| Slice | Scope | Status |
+| --- | --- | --- |
+| Slice 1 | Write docs 00–06, README, GUIDE, AGENTS and root CURRENT_HANDOFF in English, Tools v4.1 style; document baseline honestly | ACCEPTED by USER 2026-12-24 |
+| Slice 2 | `git mv assets/` to `docs/assets/` with icon foreground renamed to `nexritme`; move CONTRIBUTING/SECURITY/CODE_OF_CONDUCT to `.github/`; fold RELEASING.md into docs 06 and delete it; add unreleased rebrand entry to `docs/CHANGELOG.md`; update `.gitignore` (`/temp/`, `/docs/history/`); create local `temp/` and `docs/history/`; update name references in `.github/` | ACCEPTED by USER 2026-12-24 |
+| Slice 3 | `git mv nexrhythm_kotlin` to `nexritme_app`; update all path references (workflows, `.gitignore`, docs); verify `test` and `assembleDebug` and report exact results | ACCEPTED by USER 2026-12-24; GRADLE TEST PASS (26 tasks, 26 executed), GRADLE ASSEMBLEDEBUG PASS (38 tasks, 18 executed), debug APK produced. |
+
+Work stops and reports a concise diff after each slice for USER validation. No commit or push without an explicit closeout instruction from the USER.
+
+## Protected baseline and declared status
+
+- Released modes: Basic, My Exercise, Polyrhythm; BPM 40–240; time signature numerator 2–24 with denominators 2, 4, 8, 16; custom `AudioTrack` engine with 32 bundled WAV assets.
+- `MainActivity.kt` is 2,805 lines as-is at `0179a7f`; splitting it per section is PROPOSED for M02, not authorized in M01.
+- Tap tempo is PROPOSED with no source implementation at `0179a7f`.
+- Rhythm Analyzer (`RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`) remains hidden and deferred; its fate is TBD by USER decision.
+- Odd-meter grouping remains deferred and is separate from basic time-signature support.
+- No application source, audio behavior, timing, UI, dependencies, signing configuration, tag or release was changed by Slice 1.
+
+## Leftovers and out-of-scope items
+
+- Package, Kotlin namespace and `applicationId` remain `com.nexrhythm.app` in M01 for installed-app upgrade continuity; changing them requires separate authorization.
+- Gradle signing properties `NEXRHYTHM_RELEASE_*` and GitHub Actions secrets `NEXRHYTHM_*` are deliberately unchanged in M01 and are recorded as signing leftovers; renaming requires separate authorization and CI secret migration.
+- Theme name `NexRhythmTheme`, launcher resource names and internal identifiers remain unchanged in M01.
+- Updating the external NexDroid project outside this repository is noted here but not performed in M01.
+- Display name in `strings.xml`, Gradle `rootProject.name`, and the GitHub repository name still say NexRhythm; renaming them belongs to M02 or a separate USER action.
+- The ignored local `notes/CURRENT_HANDOFF.md` is superseded by this root handoff; its historical evidence is preserved locally and is not active instruction.
+
+## Evidence and verification
+
+M01 was implemented in three USER-validated slices on 2026-12-24 and closed out the same day on explicit USER instruction. Slice 1 changed documentation only. Slice 3 verification after the directory rename: GRADLE TEST PASS (26 tasks, 26 executed) and GRADLE ASSEMBLEDEBUG PASS (38 tasks, 18 executed), debug APK produced under `nexritme_app/app/build/outputs/apk/debug/`. All application files moved as pure renames with zero content diff; application behavior is unchanged. Lint and device runtime were not run in M01.
+
+## Continuation
+
+Next milestone is M02: light folder-per-section split of `MainActivity.kt` (2,805 lines) as proposed in document 05, plus the identity leftovers above (package/applicationId decision, display name, signing property and secret rename, NexDroid target, GitHub repository rename). M03 is tap tempo implementation; M04 is the next release. No M02 work is authorized by this handoff alone.

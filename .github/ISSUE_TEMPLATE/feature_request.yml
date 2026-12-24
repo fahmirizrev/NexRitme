@@ -1,11 +1,11 @@
 name: Feature request
-description: Suggest a focused improvement to NexRhythm
+description: Suggest a focused improvement to NexRitme
 title: "[Feature]: "
 body:
   - type: markdown
     attributes:
       value: |
-        NexRhythm intentionally keeps its scope small. Please describe the user problem before proposing the implementation.
+        NexRitme intentionally keeps its scope small. Please describe the user problem before proposing the implementation.
 
   - type: textarea
     id: problem
@@ -20,7 +20,7 @@ body:
     id: proposal
     attributes:
       label: Proposed behavior
-      description: What should NexRhythm do?
+      description: What should NexRitme do?
     validations:
       required: true
 
@@ -44,7 +44,7 @@ body:
   - type: textarea
     id: value
     attributes:
-      label: Why this belongs in NexRhythm
+      label: Why this belongs in NexRitme
       description: Explain the practical rhythm-training value.
     validations:
       required: true

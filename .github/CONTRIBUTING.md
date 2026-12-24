@@ -1,8 +1,8 @@
-# Contributing to NexRhythm
+# Contributing to NexRitme
 
-Thank you for your interest in contributing to NexRhythm.
+Thank you for your interest in contributing to NexRitme.
 
-NexRhythm is intentionally small and focused. Contributions should improve the rhythm-training experience without adding unnecessary architecture, dependencies, or unrelated scope.
+NexRitme is intentionally small and focused. Contributions should improve the rhythm-training experience without adding unnecessary architecture, dependencies, or unrelated scope.
 
 ## Current Product Scope
 
@@ -27,7 +27,7 @@ For bug fixes, features, or behavior changes:
 
 The Android application is located in:
 
-`nexrhythm_kotlin/`
+`nexritme_app/`
 
 Android Studio is recommended for Android source-code work. Documentation can be edited with VS Code or any text editor.
 
@@ -37,15 +37,15 @@ Run commands from the repository root.
 
 ```powershell
 git diff --check
-.\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin test
-.\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin assembleDebug
+.\nexritme_app\gradlew.bat -p nexritme_app test
+.\nexritme_app\gradlew.bat -p nexritme_app assembleDebug
 ```
 
 For device installation:
 
 ```powershell
 adb devices
-.\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin installDebug
+.\nexritme_app\gradlew.bat -p nexritme_app installDebug
 adb shell am force-stop com.nexrhythm.app
 adb shell monkey -p com.nexrhythm.app -c android.intent.category.LAUNCHER 1
 ```
@@ -92,6 +92,6 @@ refactor: simplify trainer mode handling
 
 ## Licensing
 
-By contributing to NexRhythm, you agree that your contribution will be licensed under the project's **GNU General Public License v3.0 (GPL-3.0)**.
+By contributing to NexRitme, you agree that your contribution will be licensed under the project's **GNU General Public License v3.0 (GPL-3.0)**.
 
 See the repository `LICENSE` file for the full license text.

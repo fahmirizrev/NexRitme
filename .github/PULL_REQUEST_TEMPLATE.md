@@ -4,7 +4,7 @@ Describe the change and why it is needed.
 
 ## Scope
 
-What part of NexRhythm does this change affect?
+What part of NexRitme does this change affect?
 
 - [ ] Basic
 - [ ] My Exercise
@@ -31,8 +31,8 @@ Commands commonly used from the repository root:
 
 ```powershell
 git diff --check
-.\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin test
-.\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin assembleDebug
+.\nexritme_app\gradlew.bat -p nexritme_app test
+.\nexritme_app\gradlew.bat -p nexritme_app assembleDebug
 ```
 
 ## Screenshots
@@ -49,7 +49,7 @@ List anything that is implemented but not verified, any known limitation, or any
 
 - [ ] The change is focused and does not include unrelated refactoring.
 - [ ] No unnecessary dependency was added.
-- [ ] User-facing terminology remains consistent with NexRhythm.
+- [ ] User-facing terminology remains consistent with NexRitme.
 - [ ] Tests were added or updated when practical.
 - [ ] Documentation was updated when setup, usage, or product behavior changed.
 - [ ] I am not claiming behavior is fully verified unless the relevant verification was actually performed.

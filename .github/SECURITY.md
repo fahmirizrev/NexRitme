@@ -4,7 +4,7 @@ Security reports are welcome and should be handled responsibly.
 
 ## Supported Versions
 
-NexRhythm is currently in public beta.
+NexRitme is currently in public beta.
 
 Security fixes are focused on:
 
@@ -58,7 +58,7 @@ Relevant security issues may include:
 - unsafe handling of imported or local media;
 - unintended file or data exposure;
 - insecure Android component behavior;
-- dependency vulnerabilities that materially affect NexRhythm;
+- dependency vulnerabilities that materially affect NexRitme;
 - build or release issues that could compromise distributed application artifacts.
 
 General feature requests, crashes without security impact, and ordinary functional bugs should use the normal issue templates instead.

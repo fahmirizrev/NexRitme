@@ -1,54 +1,59 @@
-# NexRhythm engineering guide
+# NexRitme engineering guide
 
-## Authority and workflow
+## Identity and workflow
 
-Follow the universal workflow defined in [Tools](https://github.com/fahmirizrev/Tools) and the reading order in [AGENTS.md](AGENTS.md). The USER determines scope, authorization, acceptance, and publication.
+NexRitme is a released native Android rhythm trainer, rebranded from NexRhythm by explicit USER decision on 2026-12-24. The active application is `nexritme_app/`, implemented in Kotlin with Jetpack Compose, Material 3 and a custom `AudioTrack` engine. Resolve and verify the active Git checkout before working. Run project commands from that repository root.
+
+Follow [Tools](https://github.com/fahmirizrev/Tools) v4.1 for the universal workflow and authorization boundaries through its canonical README and skills.
 
 ```text
 DISCUSS → INSPECT → PATCH → USER VALIDATE → CLOSEOUT
 ```
 
-Use the current repository and source as evidence for implementation facts. Consult historical or archived material only when it supplies evidence needed for the task.
+Use the required reading and reanchor rules in [AGENTS.md](AGENTS.md). The USER controls scope, change authorization, acceptance and publication. Technical verification and USER acceptance are separate decisions. If an authority is unavailable, report the missing evidence and block only the actions that depend on it.
 
-## Product identity and invariants
+## Product direction
 
-NexRhythm is a native Android rhythm learning and practice application. The active Android project is [nexrhythm_kotlin/](nexrhythm_kotlin/). The product is intentionally small and focused on clear, accurate rhythm training.
+NexRitme follows the documented scope in [document 02](docs/02_NEXRITME_PRODUCT_SCOPE.md) and the current milestone sequence in [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md). Preserve Basic, My Exercise and Polyrhythm, fit-to-screen training UI, timing accuracy, stable terminology, application ID `com.nexrhythm.app` and production signing identity unless an explicit USER decision changes them.
 
-The released trainer modes are **Basic**, **My Exercise**, and **Polyrhythm**. Preserve clear rhythm-training concepts, fit-to-screen practice UI, accurate audio and timing, and released terminology unless an explicit product decision changes it.
+Keep Rhythm Analyzer hidden while its fate is TBD; keep odd-meter grouping deferred; keep tap tempo PROPOSED. Require validation before promoting any experimental or deferred functionality to the released product. An existing implementation alone is insufficient.
 
-- Keep **Rhythm Analyzer** hidden until its musical interpretation is sufficiently reliable and validated.
-- Keep **odd-meter grouping** deferred and treat it separately from basic time-signature support.
-- Require validation before promoting any experimental or deferred functionality to the released product. An existing implementation alone is insufficient.
+Development is documentation-first and specification-driven. Establish accepted product requirements, architecture boundaries, technical contracts and verification criteria before dependent implementation. Use responsibility-based modular architecture with explicit ownership and minimal necessary abstraction. Do not introduce additional modules, services, runtimes, dependencies or technology stacks without a demonstrated engineering need and applicable USER authorization.
 
-## Technical baseline and engineering constraints
+## Sources of truth
 
-Use Kotlin, Jetpack Compose, Material 3, the custom Android `AudioTrack` engine, and native Android media APIs.
+Resolve NexRitme product intent and USER authorization according to Tools v4.1; active project documentation defines its owned product contracts, and `CURRENT_HANDOFF.md` records current state, not independent policy. Preserve accepted project decisions outside the changed scope.
 
-- Introduce Navigation Compose only when there is a concrete need and explicit architectural justification.
-- Add third-party audio playback dependencies only when there is a concrete need.
-- Preserve the current architecture and state approach when the motivation for replacement is stylistic consistency.
-- Preserve stable rhythm and audio behavior in work unrelated to timing.
-- Prefer the smallest safe change that solves the problem. Preserve unrelated user work and report unrelated findings separately.
-- Avoid speculative refactoring and unnecessary abstraction. Require material justification for dependency changes.
-- Keep the authorized product scope and use consistent released terminology.
+For implementation facts, use the current repository and source, current terminal/build/test evidence, current runtime evidence, current screenshots and reports, active documentation assumptions, and historical development material, in that order. Match the evidence to the claim. Effective build and runtime behavior require direct evidence for the specific configuration or scenario. Local notes never override repository or source evidence.
 
-## Development environment
+## Architecture and ownership
 
-Use the canonical [NexDroid](https://github.com/fahmirizrev/NexDroid) Google Play API 36 x86_64 guest on Windows or Ubuntu, with independent OS-local userdata and native toolchains. The accepted debug build baseline uses JDK 21, Gradle 9.5.0, AGP 9.3.2 and Kotlin Compose 2.2.10; compile SDK 36.1, target 36 and min 26 remain unchanged. Build with the project wrapper on Windows or `nexdroid build nexrhythm` on Ubuntu, which synchronizes source to a native build mirror. On Ubuntu execute other authorized wrapper tasks in that synchronized native workspace, not the shared Windows build directories. Use `nexdroid install` with an authorized standalone APK on Ubuntu, and resolve the exact online ADB target before any device-specific operation. No product, timing, release or signing change is implied.
+One `MainActivity` hosts the Compose root and one composition-scoped `RhythmAudioEngine` owns `AudioTrack` playback and timing; trainer state is in-memory Compose `remember` state in `TrainerScreen`. The numbered [architecture specification](docs/05_NEXRITME_ARCHITECTURE.md) owns component responsibilities, current source evidence and the PROPOSED M02 per-section split of `MainActivity.kt`. Do not create hidden state owners or a second playback runtime.
 
-## Project verification
+## Engineering and evidence
 
-Run the following checks as applicable from the verified Git repository root. The checkout location is HOST-local. The paths below are relative repository contracts.
+- Inspect current repository evidence before changing source. Preserve unrelated user changes and prefer the smallest change that correctly solves the task.
+- Obtain approval before adding dependencies or replacing architecture or state management. Perform large refactors only when explicitly requested.
+- Keep audio, timing, presentation and lifecycle ownership explicit. Do not silently change unrelated UI, interaction or behavior. Record unrelated findings as concerns for separate decisions.
+- If implementation evidence is insufficient, perform one scoped discovery from the relevant entry point through direct callers, consumers, boundaries, tests and configuration. Keep project-local temporary evidence under `temp/`. Keep temporary findings out of permanent project rules.
+
+### Manual patches
+
+Use Tools' manual FIND/REPLACE format when a manual source patch is requested. Each independent patch uses `FILE`, `SECTION`, `FIND`, `REPLACE`, and `EFEK`, in order. Put FIND and REPLACE in separate plaintext fenced code blocks. FIND must match the exact current source at one sufficiently anchored location. Preserve indentation, whitespace and literal source. Provide the complete replacement block and keep ellipses, illustrative placeholders and directions out of both exact blocks. Put the intended effect and relevant regression risk under EFEK, outside the code fences.
+
+## Verification
+
+Select checks proportionate to the change and add release-specific checks when release configuration or artifacts are involved. These are the standard NexRitme commands from the verified repository root. See the [technical specification](docs/06_NEXRITME_TECHNICAL_SPECIFICATION.md) for the corresponding gates.
 
 ```powershell
 & {
     git diff --check
     if ($LASTEXITCODE -ne 0) { throw "git diff --check failed ($LASTEXITCODE)" }
 
-    .\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin test
+    .\nexritme_app\gradlew.bat -p nexritme_app test
     if ($LASTEXITCODE -ne 0) { throw "Gradle test failed ($LASTEXITCODE)" }
 
-    .\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin assembleDebug
+    .\nexritme_app\gradlew.bat -p nexritme_app assembleDebug
     if ($LASTEXITCODE -ne 0) { throw "Gradle assembleDebug failed ($LASTEXITCODE)" }
 }
 ```
@@ -60,7 +65,7 @@ When device installation and launch are required and authorized, use the followi
     adb devices
     if ($LASTEXITCODE -ne 0) { throw "adb devices failed ($LASTEXITCODE)" }
 
-    .\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin installDebug
+    .\nexritme_app\gradlew.bat -p nexritme_app installDebug
     if ($LASTEXITCODE -ne 0) { throw "Gradle installDebug failed ($LASTEXITCODE)" }
 
     adb shell am force-stop com.nexrhythm.app
@@ -71,25 +76,23 @@ When device installation and launch are required and authorized, use the followi
 }
 ```
 
-Changes affecting UI, audio, timing, interaction, or device behavior require runtime validation. Automated checks provide static, test, or build evidence. Record `RUNTIME_VALIDATED` only for behavior actually observed at runtime. Use Tools' evidence and USER VALIDATE conventions and report the applicable project status, such as `IMPLEMENTED`, `VERIFIED`, `RUNTIME_VALIDATED`, `CONCERN`, `KNOWN_LIMITATION`, `OUT_OF_SCOPE`, `HUMAN_REVIEW_REQUIRED`, or `BLOCKED`.
+On Ubuntu use the native NexDroid build mirror via `nexdroid build nexrhythm`; execute other authorized wrapper tasks in the synchronized native workspace using Bash, with native SDK configuration, and deploy an authorized standalone APK with `nexdroid install`. Do not share build intermediates between OSes.
 
-## Documentation and local workspace
+Use the shared [NexDroid](https://github.com/fahmirizrev/NexDroid) environment as the primary development and interactive verification target. Resolve the exact online ADB transport before every device-specific operation. Changes affecting UI, audio, timing, interaction or device behavior require runtime validation. Automated checks provide static, test or build evidence only. Report `IMPLEMENTED`, `VERIFIED`, `RUNTIME_VALIDATED`, `CONCERN`, `KNOWN_LIMITATION`, `OUT_OF_SCOPE` and `BLOCKED` distinctly, as applicable.
 
-Keep durable project information in source, [AGENTS.md](AGENTS.md), this guide, [README.md](README.md), and active [docs/](docs/). Write public-facing project documentation in English. A root `ROADMAP.md` is conditional on the maintenance policy below.
+## Documentation and repository policy
 
-Keep local engineering context under ignored `notes/`, `prompt/`, `patches/`, and `patches/output/`. Use `notes/CURRENT_HANDOFF.md` for chat or implementation continuation when needed. Keep current task progress there and resolve implementation facts against the current source. Historical or exploratory notes belong in `notes/archive/` and serve as historical evidence.
+- Write active and public documentation in English with one physical line per paragraph or list item. Mark proposed behavior and unresolved decisions explicitly.
+- Public file scope: `docs/`, `nexritme_app/`, `notes/`, `temp/`, `.gitignore`, `AGENTS.md`, `CURRENT_HANDOFF.md`, `GUIDE.md`, `README.md`, plus the approved exceptions `LICENSE` and `.github/`.
+- Keep `notes/` and `temp/` ignored and local-only; use `temp/` for temporary project-local evidence and implementation artifacts. `docs/history/` is local-only ignored provenance and never published. Never commit local-only evidence, secrets or signing material.
+- Before an authorized commit, verify the relevant change, run `git diff --check`, inspect `git status`, stage only relevant files, confirm local-only evidence is excluded and inspect the staged file list. Do not use `git add .` for controlled NexRitme closeout.
 
-## Release invariants
+## Branching policy
 
-[docs/RELEASING.md](docs/RELEASING.md) defines the signed-release process. Preserve the tag-driven contract in [.github/workflows/android-release.yml](.github/workflows/android-release.yml), including its extraction of release notes from [docs/CHANGELOG.md](docs/CHANGELOG.md).
+Use mainline development with historical branches. `main` is the sole active development branch; preserve the superseded public release on historical branch `0.1.0-beta` at `bff467b374bcd5c9ba60b1c006ca58e25ad16b2a`, the exact peeled commit of `v0.1.0-beta`, already on `origin`. Historical branches are archival references, not parallel development branches. Follow the [branching and versioning contract](docs/06_NEXRITME_TECHNICAL_SPECIFICATION.md#2-verify-versioning) for technical rules and verification. Branch creation, commit, push and release publication remain separately authorized operations under Tools.
 
-- Use each release tag for a single source revision. Increase Android `versionCode` for every published Android build.
-- Keep release signing material outside the repository. Never commit keystores, signing passwords, or private credentials.
-- If the changelog must move or be renamed, update the release workflow deliberately and re-verify it.
-- Mark a release as verified only after the workflow succeeds and the distributed release assets are inspected.
+## Release and maintenance
 
-## Roadmap and maintenance
+Follow the [release contract](docs/06_NEXRITME_TECHNICAL_SPECIFICATION.md#release-contract). Freeze the accepted candidate before release work. Verify identity, versioning, stable production signing, the actual signed artifact, installation, supported-device runtime behavior, documentation and repository hygiene. Update [release history](docs/CHANGELOG.md) with factual entries. Tag only after release acceptance and with publication authorization. Keep unrelated features out of release cutover and stabilization.
 
-NexRhythm is a released public beta. Ordinary maintenance does not require an active roadmap. Create a root `ROADMAP.md` only for a meaningful multi-step product, technical, migration, or release cycle with explicit gates and acceptance evidence.
-
-Track smaller maintenance work through issues, release-relevant changelog entries, and local continuation state in `notes/CURRENT_HANDOFF.md` when needed.
+Use GitHub Issues, changelog entries, release notes and the root `CURRENT_HANDOFF.md` for normal maintenance. Keep temporary task progress out of this guide and the agent entry point.

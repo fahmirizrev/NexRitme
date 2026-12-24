@@ -34,12 +34,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Make Gradle wrapper executable
-        run: chmod +x nexrhythm_kotlin/gradlew
+        run: chmod +x nexritme_app/gradlew
 
       - name: Run unit tests
-        working-directory: nexrhythm_kotlin
+        working-directory: nexritme_app
         run: ./gradlew test
 
       - name: Build debug APK
-        working-directory: nexrhythm_kotlin
+        working-directory: nexritme_app
         run: ./gradlew assembleDebug

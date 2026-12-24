@@ -1,10 +1,16 @@
-# NexRhythm agent entry point
+# AGENTS — NexRitme
 
-[Tools](https://github.com/fahmirizrev/Tools) is the universal USER–AI workflow authority. [GUIDE.md](GUIDE.md) is the project-specific engineering authority. [README.md](README.md) provides the stable product overview. Active documents under [docs/](docs/) define their respective domain and release contracts. The ignored `notes/CURRENT_HANDOFF.md`, when present, records local continuation state.
+[Tools](https://github.com/fahmirizrev/Tools) v4.1 is the universal USER–AI workflow authority. [GUIDE.md](GUIDE.md) governs NexRitme execution. The USER controls scope, acceptance and publication.
 
-| USER instruction | Canonical source and required reading |
-| --- | --- |
-| `Baca Tools` / `Read Tools` | `fahmirizrev/Tools`. Follow the canonical reanchor and context-loading contract in [Tools AGENTS.md](https://github.com/fahmirizrev/Tools/blob/main/AGENTS.md). |
-| `Baca Guide` / `Read Guide` | The active `fahmirizrev/NexRhythm` checkout. Read this file, `GUIDE.md`, `README.md`, relevant active docs, and `notes/CURRENT_HANDOFF.md` if present. |
+## Required reading
 
-Use a verifiable checkout or GitHub access and record the revision inspected. Use the connector when the USER specifically requests it. Before implementation or review, complete both readings as applicable and inspect current source evidence for the task.
+- Follow the canonical reanchor and context-loading contract in [Tools AGENTS.md](https://github.com/fahmirizrev/Tools/blob/main/AGENTS.md), reading the canonical Tools v4.1 README in full and loading skills on demand.
+- Read [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md), [README.md](README.md) and [GUIDE.md](GUIDE.md).
+- Read [document 00](docs/00_NEXRITME_DOCUMENTATION_GUIDE.md) and numbered documents 01–06 in full before dependent work.
+- Read ignored local `notes/` or `docs/history/` only for provenance or baseline comparison; they are not active instructions.
+
+`Baca Tools` refers to the canonical Tools repository; `Baca Guide` refers to the active NexRitme checkout. Use verifiable access and record revision or working-tree state. Use the connector if explicitly requested. Report missing sources and block dependent actions rather than assuming facts.
+
+## Execution contract
+
+Follow DISCUSS → INSPECT → PATCH → USER VALIDATE → CLOSEOUT. Resolve actual source, accepted requirements, protected baseline and verification criteria before changes. Proposed or TBD contracts do not authorize implementation. Commands run from the repository root; application code lives under `nexritme_app/`. Preserve released trainer behavior, timing accuracy, application ID `com.nexrhythm.app` and production signing identity. Keep private local evidence under ignored directories. Commit, push and release require separate authorization.

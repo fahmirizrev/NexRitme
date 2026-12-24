@@ -2,10 +2,12 @@
 /notes/
 /prompt/
 /patches/
+/temp/
+/docs/history/
 
 # IDE
 /.idea/
-/nexrhythm_kotlin/.idea/
+/nexritme_app/.idea/
 
 # Common OS noise
 .DS_Store

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="NexRhythm — Rhythm training, made clear.">
+  <img src="docs/assets/banner.png" alt="NexRitme — Rhythm training, made clear.">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 ## Overview
 
-NexRhythm is a focused rhythm-training application for Android, built to help musicians and learners see, hear, and internalize rhythmic structure clearly.
+NexRitme is a focused rhythm-training application for Android, built to help musicians and learners see, hear, and internalize rhythmic structure clearly.
 
 The current product is intentionally small and centered on three training modes:
 
@@ -28,10 +28,10 @@ The current product is intentionally small and centered on three training modes:
     <th>Navigation</th>
   </tr>
   <tr>
-    <td><img src="assets/screenshots/basic.png" alt="Basic mode" width="220"></td>
-    <td><img src="assets/screenshots/my-exercise.png" alt="My Exercise mode" width="220"></td>
-    <td><img src="assets/screenshots/polyrhythm.png" alt="Polyrhythm mode" width="220"></td>
-    <td><img src="assets/screenshots/drawer.png" alt="NexRhythm navigation drawer" width="220"></td>
+    <td><img src="docs/assets/screenshots/basic.png" alt="Basic mode" width="220"></td>
+    <td><img src="docs/assets/screenshots/my-exercise.png" alt="My Exercise mode" width="220"></td>
+    <td><img src="docs/assets/screenshots/polyrhythm.png" alt="Polyrhythm mode" width="220"></td>
+    <td><img src="docs/assets/screenshots/drawer.png" alt="NexRitme navigation drawer" width="220"></td>
   </tr>
 </table>
 
@@ -90,7 +90,7 @@ Supported denominator:
 
 `2, 4, 8, 16`
 
-BPM uses the quarter note as the reference unit.
+BPM uses the quarter note as the reference unit and supports 40–240.
 
 Beat duration follows:
 
@@ -98,7 +98,7 @@ Beat duration follows:
 
 ## Product Principles
 
-NexRhythm prioritizes:
+NexRitme prioritizes:
 
 - accurate rhythm practice;
 - clear musical concepts;
@@ -121,42 +121,42 @@ NexRhythm prioritizes:
 
 The Android application is located in:
 
-`nexrhythm_kotlin/`
+`nexritme_app/`
 
 From the repository root:
 
 ```powershell
 git diff --check
-.\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin test
-.\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin assembleDebug
+.\nexritme_app\gradlew.bat -p nexritme_app test
+.\nexritme_app\gradlew.bat -p nexritme_app assembleDebug
 ```
 
 To install a debug build on a connected Android device:
 
 ```powershell
 adb devices
-.\nexrhythm_kotlin\gradlew.bat -p nexrhythm_kotlin installDebug
+.\nexritme_app\gradlew.bat -p nexritme_app installDebug
 adb shell am force-stop com.nexrhythm.app
 adb shell monkey -p com.nexrhythm.app -c android.intent.category.LAUNCHER 1
 ```
 
 ## Installation
 
-The current public beta is **v0.1.0-beta**.
+The published public beta is **v0.1.0-beta**, released under the historical NexRhythm identity. Download the signed APK and its SHA-256 checksum from the [historical GitHub Releases](https://github.com/fahmirizrev/NexRhythm/releases). No rebranded release has been published by M01; the application ID remains `com.nexrhythm.app` for upgrade continuity.
 
-Download the signed APK and its SHA-256 checksum from [GitHub Releases](https://github.com/fahmirizrev/NexRhythm/releases).
-
-NexRhythm can also be built and installed from source using the commands above.
+NexRitme can also be built and installed from source using the commands above.
 
 ## Experimental / Deferred
 
-### Rhythm Analyzer
+### Tap Tempo (PROPOSED)
 
-An experimental imported-audio rhythm analyzer exists in the codebase but is intentionally hidden from the user-facing application.
+Deriving BPM from user taps is a proposed capability. It is not implemented in the baseline.
 
-Its current musical interpretation is not reliable enough for release, particularly for complex full-mix audio, tempo ambiguity, and time-signature estimation.
+### Rhythm Analyzer (HIDDEN / DEFERRED; FATE TBD)
 
-### Odd-Meter Grouping
+An experimental imported-audio rhythm analyzer exists in the codebase but is intentionally hidden from the user-facing application. Its musical interpretation is not reliable enough for release, particularly for complex full-mix audio, tempo ambiguity, and time-signature estimation. Whether to repair, keep hidden, or remove it remains undecided.
+
+### Odd-Meter Grouping (DEFERRED)
 
 Odd-meter grouping is planned as a separate musical concept from time signature.
 
@@ -179,6 +179,6 @@ For development and contributions, begin with [AGENTS.md](AGENTS.md) and follow 
 
 Copyright © 2026 FRIZDEV.
 
-NexRhythm is licensed under the **GNU General Public License v3.0**.
+NexRitme is licensed under the **GNU General Public License v3.0**.
 
 See [LICENSE](LICENSE) for the full license text.

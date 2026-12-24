@@ -1,6 +1,6 @@
 # Code of Conduct
 
-NexRhythm aims to maintain a respectful, constructive, and technically useful open-source community.
+NexRitme aims to maintain a respectful, constructive, and technically useful open-source community.
 
 This Code of Conduct applies to project spaces including issues, pull requests, reviews, discussions, and other project-managed communication channels.
 

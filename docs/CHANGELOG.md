@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes to NexRhythm are documented in this file.
+All notable changes to NexRitme are documented in this file.
 
 ## [Unreleased]
+
+### Changed
+
+- Rebranded public documentation and repository presentation from NexRhythm to NexRitme.
+- Aligned documentation to Tools v4.1 and the numbered docs 00–06 structure; folded the standalone release process into `docs/06_NEXRITME_TECHNICAL_SPECIFICATION.md`.
+- Moved public images to `docs/assets/` with the icon foreground renamed to `nexritme_icon_foreground.png`, and moved community health files to `.github/`.
+- Preserved application behavior, application ID `com.nexrhythm.app`, signing configuration, and historical release artifacts.
 
 ## [0.1.0-beta] - 2026-09-02
 
