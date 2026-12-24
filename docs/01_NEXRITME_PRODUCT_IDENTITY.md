@@ -10,15 +10,15 @@ NexRitme — Rhythm training, made clear. A focused native Android rhythm-traini
 | --- | --- |
 | Current product name | NexRitme |
 | Provenance / former product name | NexRhythm (renamed by explicit USER decision on 2026-12-24) |
-| Application ID | `com.nexrhythm.app`; unchanged in M01 |
-| Kotlin package | `com.nexrhythm.app`; unchanged in M01 |
+| Application ID | `com.nexritme.app` (renamed from historical `com.nexrhythm.app` in M02 Slice 4) |
+| Kotlin package | `com.nexritme.app` (renamed from historical `com.nexrhythm.app` in M02 Slice 4) |
 | First public beta | `0.1.0-beta` / `v0.1.0-beta` / versionCode 1 at `bff467b374bcd5c9ba60b1c006ca58e25ad16b2a` |
 | License | GPL-3.0-only |
 | Active application directory | `nexritme_app/` |
 | Platform | Android, minSdk 26, targetSdk 36, compile SDK 36.1 |
 | Developer | FRIZDEV |
 
-The historical name NexRhythm is retained as provenance in this document and in protected identifiers (`com.nexrhythm.app`, `NEXRHYTHM_RELEASE_*`, release secrets, theme and icon resource names) that are deliberately unchanged during M01. Preserve signing continuity, installed-app upgrade compatibility, existing release history, and accepted trainer behavior across the rebrand.
+The historical name NexRhythm and former identifiers (`com.nexrhythm.app`, `NEXRHYTHM_RELEASE_*`, and `NEXRHYTHM_*`) are retained as provenance only; active identifiers are `com.nexritme.app`, `NEXRITME_RELEASE_*`, `NEXRITME_*` release secrets, and the NexRitme theme (`NexRitmeTheme`). Installed-app upgrade compatibility from `com.nexrhythm.app` was intentionally dropped by explicit USER decision on 2026-12-25; preserve signing continuity, existing release history, and accepted trainer behavior.
 
 ## 3. Reverse branching and development line
 

@@ -6,13 +6,13 @@ Technical contract for NexRitme at M01. Existing implementation and released beh
 
 | ID | Item | Current configuration |
 | --- | --- | --- |
-| TS-PLAT-01 | Android identity | namespace/applicationId `com.nexrhythm.app`; minSdk 26, targetSdk 36, compile SDK 36.1 |
+| TS-PLAT-01 | Android identity | namespace/applicationId `com.nexritme.app`; minSdk 26, targetSdk 36, compile SDK 36.1 |
 | TS-TOOL-01 | Build | Gradle 9.5.0, AGP 9.3.2, daemon toolchain 21, Java compatibility 11 |
 | TS-TOOL-02 | Kotlin tooling | Kotlin Compose 2.2.10, Compose BOM 2026.02.01; no KSP plugin declared |
 | TS-AUD-01 | Audio runtime | Custom `AudioTrack` engine at 48 kHz, 32 bundled WAV raw assets; no third-party audio dependency |
 | TS-REL-01 | Historical metadata | versionName `0.1.0-beta`, versionCode 1; semantic-style `MAJOR.MINOR.PATCH[-PRERELEASE]` convention |
 
-Version catalog `nexritme_app/gradle/libs.versions.toml`, application Gradle file and wrapper remain source authority for effective declared versions. The shared NexDroid environment is accepted as the primary development target. The 2026-12-18 scoped toolchain alignment and debug builds passed on Windows and Ubuntu; full application and release compatibility still require separate verification. M01 Slice 3 renamed the project directory from `nexrhythm_kotlin/` to `nexritme_app/` and updated path references without changing package or application identity.
+Version catalog `nexritme_app/gradle/libs.versions.toml`, application Gradle file and wrapper remain source authority for effective declared versions. The shared NexDroid environment is accepted as the primary development target. The 2026-12-18 scoped toolchain alignment and debug builds passed on Windows and Ubuntu; full application and release compatibility still require separate verification. M01 Slice 3 renamed the project directory from `nexrhythm_kotlin/` to `nexritme_app/` and updated path references; M02 renamed the package and application identity to `com.nexritme.app`.
 
 ## 2. Technical requirements and verification
 
@@ -30,10 +30,10 @@ Version catalog `nexritme_app/gradle/libs.versions.toml`, application Gradle fil
 
 ## 3. Open technical decisions
 
-- Signing leftover: `NEXRHYTHM_RELEASE_*` Gradle properties and `NEXRHYTHM_*` GitHub Actions secrets are deliberately unchanged in M01; renaming is a separate authorized decision.
+- Signing and secrets: Gradle signing properties were renamed to `NEXRITME_RELEASE_*` and GitHub Actions secret references to `NEXRITME_*` in M02 Slice 4 (replacing historical `NEXRHYTHM_*`). The USER will create the new `NEXRITME_*` GitHub secrets before the next release, and release signing remains conditional on those environment variables.
 - Backup: source manifest enables `allowBackup` with sample `backup_rules.xml` and `data_extraction_rules.xml` containing no active exclusions. Actual Android backup behavior is not verified; disclosure and policy require review. No network permission is declared in the inspected source manifest; merged manifest and actual network behavior are not verified.
 - Signing guard: release signing is conditional on four environment variables; absence does not explicitly fail the build. Fail-closed policy is a candidate correction, not implemented.
-- Hidden analyzer: `RhythmAnalyzer` reliability for complex full-mix audio, tempo ambiguity and meter estimation remains unresolved; its fate is TBD.
+- Hidden analyzer: `RhythmAnalyzer` was promoted to a feature by USER decision on 2026-12-25 for its own post-M02 milestone; musical reliability for complex full-mix audio, tempo ambiguity and meter estimation remains TBD until that milestone.
 - Tap tempo and odd-meter grouping: PROPOSED and DEFERRED respectively in document 03; no implementation or architecture commitment is made.
 - NexDroid maintenance and any change outside this repository are separate work, recorded in [CURRENT_HANDOFF.md](../CURRENT_HANDOFF.md) and not performed in M01.
 
@@ -107,7 +107,7 @@ nexritme_app/app/build/outputs/apk/debug/app-debug.apk
 
 ### Connected Device
 
-Start or reuse canonical NexDroid using the existing `nexdroid` launcher. Resolve the exact current online ADB transport using `adb devices -l` and verify the AVD identity before any device-specific operation. Require one unique online canonical NexDroid target, boot completion, API 36 and x86_64 support. Reject missing, offline, ambiguous or mismatched targets. Use the explicitly verified transport for every installation, launch and device-specific operation. On Ubuntu use `nexdroid install` with an authorized standalone APK. Before installing, inspect application identity, version metadata, ABI compatibility and signing compatibility with any installed instance. Do not automatically uninstall, clear data or replace a differently signed installation. Launch `com.nexrhythm.app` on the verified target and record the exact artifact SHA-256, target identity and observed result.
+Start or reuse canonical NexDroid using the existing `nexdroid` launcher. Resolve the exact current online ADB transport using `adb devices -l` and verify the AVD identity before any device-specific operation. Require one unique online canonical NexDroid target, boot completion, API 36 and x86_64 support. Reject missing, offline, ambiguous or mismatched targets. Use the explicitly verified transport for every installation, launch and device-specific operation. On Ubuntu use `nexdroid install` with an authorized standalone APK. Before installing, inspect application identity, version metadata, ABI compatibility and signing compatibility with any installed instance. Do not automatically uninstall, clear data or replace a differently signed installation. Launch `com.nexritme.app` on the verified target and record the exact artifact SHA-256, target identity and observed result.
 
 ## Privacy contract
 
@@ -121,7 +121,7 @@ Trainer state is in-memory Compose state and is not automatically equivalent to 
 
 ### Imported Audio
 
-The hidden Rhythm Analyzer can decode a user-selected local audio URI through `MediaExtractor` and `MediaCodec`. It has no user-facing entry point in the released application; any promotion requires an explicit data-handling disclosure and USER authorization.
+The hidden Rhythm Analyzer can decode a user-selected local audio URI through `MediaExtractor` and `MediaCodec`. Promotion to a feature was decided by the USER on 2026-12-25 for its own post-M02 milestone; it has no user-facing entry point until then, and exposing it requires updating data-handling disclosure before release.
 
 ### User Control
 
@@ -139,7 +139,7 @@ This contract defines the ongoing release process for NexRitme. Release work mus
 
 ### 1. Freeze the Release Candidate
 
-Before release work begins: freeze the approved source candidate; stop unrelated feature work; confirm the working tree is clean; confirm the target version and release scope; review known limitations and release blockers; confirm the application identity remains `com.nexrhythm.app`. Any source change after the freeze invalidates affected verification and must be reviewed before the candidate proceeds.
+Before release work begins: freeze the approved source candidate; stop unrelated feature work; confirm the working tree is clean; confirm the target version and release scope; review known limitations and release blockers; confirm the application identity remains `com.nexritme.app`. Any source change after the freeze invalidates affected verification and must be reviewed before the candidate proceeds.
 
 ### 2. Verify Versioning
 
@@ -163,11 +163,11 @@ The first row is locked and already published on `origin` at `bff467b374bcd5c9ba
 
 ### 3. Configure Signing Safely
 
-Release APKs must be signed with the FRIZDEV NexRitme release key, preserving the historical signing identity. The keystore must remain outside the repository and be backed up securely. Never commit `.jks` or `.keystore` files, keystore passwords or private signing credentials. The Gradle release build reads `NEXRHYTHM_RELEASE_STORE_FILE`, `NEXRHYTHM_RELEASE_STORE_PASSWORD`, `NEXRHYTHM_RELEASE_KEY_ALIAS` and `NEXRHYTHM_RELEASE_KEY_PASSWORD`, using Gradle's `ORG_GRADLE_PROJECT_` prefix for environment variables. These property names are retained unchanged in M01 as a signing leftover. Run production signing tasks with Gradle configuration cache disabled so signing secrets are not persisted in the configuration cache, and clear signing-password environment variables from the active shell after the build.
+Release APKs must be signed with the FRIZDEV NexRitme release key, preserving the historical signing identity. The keystore must remain outside the repository and be backed up securely. Never commit `.jks` or `.keystore` files, keystore passwords or private signing credentials. The Gradle release build reads `NEXRITME_RELEASE_STORE_FILE`, `NEXRITME_RELEASE_STORE_PASSWORD`, `NEXRITME_RELEASE_KEY_ALIAS` and `NEXRITME_RELEASE_KEY_PASSWORD`, using Gradle's `ORG_GRADLE_PROJECT_` prefix for environment variables (renamed from historical `NEXRHYTHM_RELEASE_*` in M02 Slice 4; release signing remains conditional on these variables). Run production signing tasks with Gradle configuration cache disabled so signing secrets are not persisted in the configuration cache, and clear signing-password environment variables from the active shell after the build.
 
 ### 4. GitHub Actions Secrets
 
-The release workflow expects `NEXRHYTHM_KEYSTORE_BASE64`, `NEXRHYTHM_KEYSTORE_PASSWORD`, `NEXRHYTHM_KEY_ALIAS` and `NEXRHYTHM_KEY_PASSWORD`. `NEXRHYTHM_KEYSTORE_BASE64` is the Base64-encoded release keystore; the raw keystore must not be committed to the repository. These secret names are retained unchanged in M01.
+The release workflow expects `NEXRITME_KEYSTORE_BASE64`, `NEXRITME_KEYSTORE_PASSWORD`, `NEXRITME_KEY_ALIAS` and `NEXRITME_KEY_PASSWORD` (renamed from historical `NEXRHYTHM_*` in M02 Slice 4; the USER creates the new GitHub secrets before the next release). `NEXRITME_KEYSTORE_BASE64` is the Base64-encoded release keystore; the raw keystore must not be committed to the repository.
 
 ### 5. Local Release Verification
 

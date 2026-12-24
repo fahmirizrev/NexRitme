@@ -24,25 +24,25 @@ This is a conceptual ownership flow, not a literal dependency graph. UI sends co
 
 | Component | Current source evidence | Contract |
 | --- | --- | --- |
-| Activity entry | `MainActivity.kt` (`MainActivity`, 2,805 lines at `0179a7f`) | Installs splash screen, enables edge-to-edge, sets `NexRhythmTheme` and hosts `TrainerScreen`. |
-| UI state and orchestration | `MainActivity.kt` (`TrainerScreen`, lines 113–1073) | Single owner of `remember`-backed mode, BPM, time signature, subdivision, exercise, polyrhythm, audio-option and playback state; wires `LaunchedEffect` and `DisposableEffect` to the engine. |
-| Navigation and About | `MainActivity.kt` (`DrawerTreeItem`, `TrainerHeader`, About dialog) | Drawer selects Basic, My Exercise, Polyrhythm and About; mode change stops playback and resets `activeStep`. |
-| Tempo and meter UI | `TempoSection`, `TimeSignatureDropdown` | BPM control and time-signature selection; `TimeSignature` validation lives in `RhythmAudioEngine.kt`. |
-| Mode UI | `SubdivisionSection`, `MyExerciseSection`, `PolyrhythmSection`, `PolyrhythmRatioControl`, `PolyrhythmPracticeSection`, `PolyrhythmTimelineRow` | Render mode-specific controls over one shared practice surface. |
-| Practice and audio UI | `PracticeSection`, `BeatWaveform`, `PracticeStep`, `AudioControls`, `PolyrhythmAudioControls`, `SoundDropdown` | Render frame-synchronized progress and sound option selection. |
-| Playback engine and timing | `RhythmAudioEngine.kt` (`RhythmAudioEngine`, `RhythmAudioTiming`, `TimeSignature`, option/state models) | Owns `AudioTrack`, WAV asset scheduling, live option/BPM updates, release and pure timing calculations. |
-| Theme | `ui/theme/Color.kt`, `Theme.kt`, `Type.kt` | Material 3 theme `NexRhythmTheme`; resource names unchanged in M01. |
+| Activity entry | `MainActivity.kt` (thin entry point) | Installs splash screen, enables edge-to-edge, sets `NexRitmeTheme` and hosts `TrainerScreen`. |
+| UI state and orchestration | `ui/shell/TrainerScreen.kt` (`TrainerScreen`) | Single owner of `remember`-backed mode, BPM, time signature, subdivision, exercise, polyrhythm, audio-option and playback state; wires `LaunchedEffect` and `DisposableEffect` to the engine. |
+| Navigation and About | `ui/drawer/` (`DrawerTreeItem`, `AboutDialog`), `ui/tempo/TrainerHeader.kt` | Drawer selects Basic, My Exercise, Polyrhythm and About; mode change stops playback and resets `activeStep`. |
+| Tempo and meter UI | `ui/tempo/` (`TempoSection`, `TimeSignatureDropdown`) | BPM control and time-signature selection; `TimeSignature` validation lives in `audio/RhythmAudioModels.kt`. |
+| Mode UI | `ui/basic/`, `ui/exercise/`, `ui/polyrhythm/` | Render mode-specific controls over one shared practice surface. |
+| Practice and audio UI | `ui/practice/`, `ui/audio/` | Render frame-synchronized progress and sound option selection. |
+| Playback engine and timing | `audio/` (`RhythmAudioEngine.kt`, `RhythmAudioModels.kt`, `RhythmAudioTiming.kt`, `SampleBank.kt`, `syllablesFor.kt`) | Owns `AudioTrack`, WAV asset scheduling, live option/BPM updates, release and pure timing calculations. |
+| Theme | `ui/theme/Color.kt`, `Theme.kt`, `Type.kt` | Material 3 theme `NexRitmeTheme`. |
 | Bundled audio | `app/src/main/res/raw/` (32 WAV files) | Click, accent, voice counts 01–16, wood, snare, syllables, polyrhythm layers and note click. |
-| Hidden analyzer | `RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`, `RhythmAnalysisEngine` | Imported-audio analysis with an activity-result launcher but no drawer entry; hidden/deferred with fate TBD. |
-| Unit tests | `app/src/test/java/com/nexrhythm/app/` | `RhythmAudioTimingTest`, `RhythmAnalysisEngineTest`, `ExampleUnitTest`; instrumentation template `ExampleInstrumentedTest`. |
+| Hidden analyzer | `RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`, `RhythmAnalysisEngine` | Imported-audio analysis with an activity-result launcher; promoted to a feature by USER decision on 2026-12-25 for its own post-M02 milestone, hidden until then. |
+| Unit tests | `app/src/test/java/com/nexritme/app/` | `RhythmAudioTimingTest`, `RhythmAnalysisEngineTest`. |
 
 ## 4. State, lifecycle and dependency direction
 
 All trainer state is in-memory Compose `remember` state in `TrainerScreen`; there is no Room, DataStore, SharedPreferences, repository, or network layer. `RhythmAudioEngine` is created once with `remember(context)` using `context.applicationContext` and released through `DisposableEffect.onDispose`. Option, BPM and playback-start updates flow through `LaunchedEffect` into the engine. `MainActivity` owns the Android lifecycle; presentation invokes engine operations and renders canonical playback state. No new runtime, persistence format, service or dependency is authorized by this specification.
 
-## 5. M02 section-decomposition proposal (PROPOSED)
+## 5. M02 section-decomposition (IMPLEMENTED in M02 Slices 2–3)
 
-`MainActivity.kt` is 2,805 lines as-is at `0179a7f` and is the single largest source file. Splitting it per section is PROPOSED for M02, not authorized in M01. Candidate boundaries follow existing section composition rather than arbitrary line-count targets:
+Historically at M01 baseline `0179a7f`, `MainActivity.kt` was a single monolithic file (superseded by M02). M02 Slices 2 and 3 extracted section composables into `ui/` (`ui/shell/TrainerScreen.kt` as sole state owner, `MainActivity.kt` as thin entry point) and audio components into `audio/` (`RhythmAudioEngine.kt`, `RhythmAudioModels.kt`, `RhythmAudioTiming.kt`, `SampleBank.kt`, `syllablesFor.kt`). The historical baseline section boundaries below are preserved for provenance:
 
 | Source section | Observed line span | Candidate responsibility |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Inspect direct/transitive callers, state ownership, visibility, imports and test
 
 ## 6. Architecture concerns and decisions
 
-- Rhythm Analyzer: hidden/deferred; fate TBD by USER decision. Do not promote or delete without authorization.
+- Rhythm Analyzer: promoted to a feature by USER decision on 2026-12-25 for implementation in its own post-M02 milestone; keep hidden until that milestone.
 - Fragmentation of state across composables: keep one authoritative owner during any future split; state hoisting design is PROPOSED.
 - Tap tempo: PROPOSED in document 03; no architecture commitment is made before acceptance.
 - Odd-meter grouping: deferred; separate musical concept.

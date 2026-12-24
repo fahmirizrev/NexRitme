@@ -6,7 +6,7 @@ Tools v4.2 governs: its README is the always-active work contract and its workin
 
 NexRitme is a released native Android rhythm trainer, rebranded from NexRhythm by explicit USER decision on 2026-12-24. The active application is `nexritme_app/`, implemented in Kotlin with Jetpack Compose, Material 3 and a custom `AudioTrack` engine. Resolve and verify the active Git checkout before working. Run project commands from that repository root.
 
-Follow [Tools](https://github.com/fahmirizrev/Tools) v4.1 for the universal workflow and authorization boundaries through its canonical README and skills.
+Follow [Tools](https://github.com/fahmirizrev/Tools) v4.2 for the universal workflow and authorization boundaries through its canonical README and skills.
 
 ```text
 DISCUSS → INSPECT → PATCH → USER VALIDATE → CLOSEOUT
@@ -16,9 +16,9 @@ Use the required reading and reanchor rules in [AGENTS.md](AGENTS.md). The USER 
 
 ## Product direction
 
-NexRitme follows the documented scope in [document 02](docs/02_NEXRITME_PRODUCT_SCOPE.md) and the current milestone sequence in [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md). Preserve Basic, My Exercise and Polyrhythm, fit-to-screen training UI, timing accuracy, stable terminology, application ID `com.nexrhythm.app` and production signing identity unless an explicit USER decision changes them.
+NexRitme follows the documented scope in [document 02](docs/02_NEXRITME_PRODUCT_SCOPE.md) and the current milestone sequence in [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md). Preserve Basic, My Exercise and Polyrhythm, fit-to-screen training UI, timing accuracy, stable terminology, application ID `com.nexritme.app` and production signing identity unless an explicit USER decision changes them.
 
-Keep Rhythm Analyzer hidden while its fate is TBD; keep odd-meter grouping deferred; keep tap tempo PROPOSED. Require validation before promoting any experimental or deferred functionality to the released product. An existing implementation alone is insufficient.
+Keep Rhythm Analyzer hidden until its dedicated post-M02 promotion milestone (the USER decided on 2026-12-25 to promote it to a feature); keep odd-meter grouping deferred; keep tap tempo PROPOSED. Require validation before exposing any experimental, deferred, or promoted-but-unbuilt functionality in the released product. An existing implementation alone is insufficient.
 
 Development is documentation-first and specification-driven. Establish accepted product requirements, architecture boundaries, technical contracts and verification criteria before dependent implementation. Use responsibility-based modular architecture with explicit ownership and minimal necessary abstraction. Do not introduce additional modules, services, runtimes, dependencies or technology stacks without a demonstrated engineering need and applicable USER authorization.
 
@@ -70,10 +70,10 @@ When device installation and launch are required and authorized, use the followi
     .\nexritme_app\gradlew.bat -p nexritme_app installDebug
     if ($LASTEXITCODE -ne 0) { throw "Gradle installDebug failed ($LASTEXITCODE)" }
 
-    adb shell am force-stop com.nexrhythm.app
+    adb shell am force-stop com.nexritme.app
     if ($LASTEXITCODE -ne 0) { throw "adb force-stop failed ($LASTEXITCODE)" }
 
-    adb shell monkey -p com.nexrhythm.app -c android.intent.category.LAUNCHER 1
+    adb shell monkey -p com.nexritme.app -c android.intent.category.LAUNCHER 1
     if ($LASTEXITCODE -ne 0) { throw "adb launch failed ($LASTEXITCODE)" }
 }
 ```

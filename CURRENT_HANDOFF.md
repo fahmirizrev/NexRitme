@@ -18,9 +18,9 @@ Reverse branching is already complete and published on `origin`: historical bran
 
 Work stops and reports a concise diff after each slice for USER validation. No commit or push without an explicit closeout instruction from the USER.
 
-## M02 slice sequence (in progress; slices 1–4 closed out)
+## M02 slice sequence (complete; slices 1–5 closed out)
 
-M02 is the behavior-preserving split milestone approved by the USER on 2026-12-24. Slices 1–2 were inspected, fixed (excess-import cleanup and handoff repair) and accepted by the USER on 2026-12-24, then closed out on explicit USER instruction. Verification at closeout: clean `test` + `assembleDebug` + `lintDebug` PASS with 54/54 tasks executed; device runtime was not run. Owning-document synchronization remains Slice 5. Slice 3 was executed by the HOST agent, reviewer-inspected and accepted by the USER on 2026-12-25, then closed out on explicit USER instruction; verification was clean `test` + `assembleDebug` + `lintDebug` PASS with 54/54 tasks executed, device runtime not run. Slice 4 passed the USER decision gate on 2026-12-25: package and `applicationId` renamed to `com.nexritme.app` (no upgrade continuity from `com.nexrhythm.app`, accepted by the USER), theme and internal identifiers renamed to NexRitme including user-visible text, signing properties and workflow secret references renamed to `NEXRITME_*` (the USER creates the new GitHub secrets himself before the next release), and the Rhythm Analyzer is promoted to a feature with implementation as its own milestone after M02, staying hidden until then. Slice 4 was executed by the HOST agent with two reviewer correction rounds, reviewer-inspected, verified with clean `test` + `assembleDebug` + `lintDebug` PASS at 54/54 tasks executed and debug APK `applicationId` proven as `com.nexritme.app`, accepted by the USER on 2026-12-25, then closed out on explicit USER instruction; device runtime was not run. The Tools v4.2 synchronization in `AGENTS.md`/`GUIDE.md` is kept in this slice by USER decision; remaining document inconsistency is Slice 5 work. No slice beyond Slice 4 is accepted until the USER validates it.
+M02 is the behavior-preserving split milestone approved by the USER on 2026-12-24. Slices 1–2 were inspected, fixed (excess-import cleanup and handoff repair) and accepted by the USER on 2026-12-24, then closed out on explicit USER instruction. Verification at closeout: clean `test` + `assembleDebug` + `lintDebug` PASS with 54/54 tasks executed; device runtime was not run. Owning-document synchronization remains Slice 5. Slice 3 was executed by the HOST agent, reviewer-inspected and accepted by the USER on 2026-12-25, then closed out on explicit USER instruction; verification was clean `test` + `assembleDebug` + `lintDebug` PASS with 54/54 tasks executed, device runtime not run. Slice 4 passed the USER decision gate on 2026-12-25: package and `applicationId` renamed to `com.nexritme.app` (no upgrade continuity from `com.nexrhythm.app`, accepted by the USER), theme and internal identifiers renamed to NexRitme including user-visible text, signing properties and workflow secret references renamed to `NEXRITME_*` (the USER creates the new GitHub secrets himself before the next release), and the Rhythm Analyzer is promoted to a feature with implementation as its own milestone after M02, staying hidden until then. Slice 4 was executed by the HOST agent with two reviewer correction rounds, reviewer-inspected, verified with clean `test` + `assembleDebug` + `lintDebug` PASS at 54/54 tasks executed and debug APK `applicationId` proven as `com.nexritme.app`, accepted by the USER on 2026-12-25, then closed out on explicit USER instruction; device runtime was not run. The Tools v4.2 synchronization in `AGENTS.md`/`GUIDE.md` is kept in this slice by USER decision; remaining document inconsistency is Slice 5 work. Slice 5 (document and handoff synchronization) was executed by the HOST agent with two reviewer correction rounds, reviewer-inspected against a stale-fact grep audit, accepted by the USER on 2026-12-25, then closed out on explicit USER instruction. M02 is complete.
 
 | Slice | Scope | Status |
 | --- | --- | --- |
@@ -28,14 +28,14 @@ M02 is the behavior-preserving split milestone approved by the USER on 2026-12-2
 | Slice 2 | Split `MainActivity.kt` per section into `ui/` (`TrainerScreen` as sole state owner, `MainActivity` reduced to entry point) | ACCEPTED by USER 2026-12-24 |
 | Slice 3 | Split `RhythmAudioEngine.kt` into `audio/`; move `syllablesFor` to the audio side so the engine no longer imports from `ui.audio` | ACCEPTED by USER 2026-12-25 |
 | Slice 4 | USER decision gate: package/`applicationId`, theme rename, signing properties/secrets, Rhythm Analyzer fate | ACCEPTED by USER 2026-12-25 |
-| Slice 5 | Synchronize docs and this handoff | NOT STARTED |
+| Slice 5 | Synchronize docs and this handoff | ACCEPTED by USER 2026-12-25 |
 
 ## Protected baseline and declared status
 
 - Released modes: Basic, My Exercise, Polyrhythm; BPM 40–240; time signature numerator 2–24 with denominators 2, 4, 8, 16; custom `AudioTrack` engine with 32 bundled WAV assets.
 - `MainActivity.kt` is 2,805 lines as-is at `0179a7f`; splitting it per section is PROPOSED for M02, not authorized in M01.
 - Tap tempo is PROPOSED with no source implementation at `0179a7f`.
-- Rhythm Analyzer (`RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`) remains hidden and deferred; its fate is TBD by USER decision.
+- Rhythm Analyzer (`RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`) is promoted to a feature by USER decision on 2026-12-25, with implementation in its own milestone after M02; it remains hidden until then.
 - Odd-meter grouping remains deferred and is separate from basic time-signature support.
 - No application source, audio behavior, timing, UI, dependencies, signing configuration, tag or release was changed by M01 Slice 1.
 
@@ -43,7 +43,7 @@ M02 is the behavior-preserving split milestone approved by the USER on 2026-12-2
 
 - Package, Kotlin namespace and `applicationId` remain `com.nexrhythm.app` in M01 for installed-app upgrade continuity; changing them requires separate authorization.
 - Gradle signing properties `NEXRHYTHM_RELEASE_*` and GitHub Actions secrets `NEXRHYTHM_*` are deliberately unchanged in M01 and are recorded as signing leftovers; renaming requires separate authorization and CI secret migration.
-- Theme name `NexRhythmTheme`, launcher resource names and internal identifiers remain unchanged in M01.
+- Theme name `NexRitmeTheme`, launcher resource names and internal identifiers remain unchanged in M01; theme name was renamed in M02.
 - Updating the external NexDroid project outside this repository is noted here but not performed in M01.
 - Display name in `strings.xml` and Gradle `rootProject.name` now say NexRitme (M02 Slice 1, accepted 2026-12-24); package/`applicationId` rename remains a separate USER decision at the M02 Slice 4 gate.
 - The ignored local `notes/CURRENT_HANDOFF.md` is superseded by this root handoff; its historical evidence is preserved locally and is not active instruction.
@@ -54,4 +54,4 @@ M01 was implemented in three USER-validated slices on 2026-12-24 and closed out 
 
 ## Continuation
 
-Next milestone is M02: light folder-per-section split of `MainActivity.kt` (2,805 lines) as proposed in document 05, plus the identity leftovers above (package/applicationId decision, display name, signing property and secret rename, NexDroid target, GitHub repository rename). M03 is tap tempo implementation; M04 is the next release. No M02 work is authorized by this handoff alone.
+M02 is complete: Slices 1–5 are accepted by the USER and closed out. Next in queue: M03 tap tempo implementation, the dedicated Rhythm Analyzer promotion milestone, and M04 for the next release.

@@ -24,7 +24,7 @@ The following requirements consolidate the documented public beta and static sou
 | ID | Status | Contract |
 | --- | --- | --- |
 | FR-TEM-02 | PROPOSED | Tap tempo: derive BPM from user taps. No source implementation exists at `0179a7f`; interaction, averaging window, bounds and reset policy require USER acceptance before implementation. |
-| FR-ANA-01 | TBD | Rhythm Analyzer for imported audio exists in source (`RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`, `RhythmAnalysisEngine`) with a wired activity-result launcher but no user-facing entry point. Its fate — repair and promote, keep hidden, or remove — is undecided. |
+| FR-ANA-01 | ACCEPTED | Rhythm Analyzer for imported audio exists in source (`RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`, `RhythmAnalysisEngine`) with a wired activity-result launcher but currently no user-facing entry point. Promotion to a feature was decided by the USER on 2026-12-25, with implementation scheduled for its own post-M02 milestone; it remains hidden until then. |
 | FR-MET-01 | DEFERRED | Odd-meter grouping (for example `7/8 = 2+2+3`, `7/8 = 3+2+2`, `11/8 = 3+3+3+2`) is planned separately from basic time-signature support and is not user-facing. |
 
 ## 3. Open behavior questions

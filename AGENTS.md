@@ -1,6 +1,6 @@
 # AGENTS — NexRitme
 
-[Tools](https://github.com/fahmirizrev/Tools) v4.1 is the universal USER–AI workflow authority. [GUIDE.md](GUIDE.md) governs NexRitme execution. The USER controls scope, acceptance and publication.
+[Tools](https://github.com/fahmirizrev/Tools) v4.2 is the universal USER–AI workflow authority. [GUIDE.md](GUIDE.md) governs NexRitme execution. The USER controls scope, acceptance and publication.
 
 Tools v4.2 governs: its README is the always-active work contract and its working-method skills in `skills/` load on demand. A chat AI has no HOST access and works by manual workflow, with mandatory `.inspect`/`.patch` transport for extensive or complex work; a terminal agent has direct HOST access and works by agent delegation. This document adds project contracts only; it does not copy or override Tools.
 
@@ -15,4 +15,4 @@ Tools v4.2 governs: its README is the always-active work contract and its workin
 
 ## Execution contract
 
-Follow DISCUSS → INSPECT → PATCH → USER VALIDATE → CLOSEOUT. Resolve actual source, accepted requirements, protected baseline and verification criteria before changes. Proposed or TBD contracts do not authorize implementation. Commands run from the repository root; application code lives under `nexritme_app/`. Preserve released trainer behavior, timing accuracy, application ID `com.nexrhythm.app` and production signing identity. Keep private local evidence under ignored directories. Commit, push and release require separate authorization.
+Follow DISCUSS → INSPECT → PATCH → USER VALIDATE → CLOSEOUT. Resolve actual source, accepted requirements, protected baseline and verification criteria before changes. Proposed or TBD contracts do not authorize implementation. Commands run from the repository root; application code lives under `nexritme_app/`. Preserve released trainer behavior, timing accuracy, application ID `com.nexritme.app` and production signing identity. Keep private local evidence under ignored directories. Commit, push and release require separate authorization.

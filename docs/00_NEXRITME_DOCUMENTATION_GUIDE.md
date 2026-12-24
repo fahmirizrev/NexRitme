@@ -16,7 +16,7 @@ NexRitme uses documentation-first, specification-driven development. This number
 | 05 | Architecture, state, source ownership and section-decomposition proposal |
 | 06 | Technical, privacy, compatibility, verification, branching and release contracts |
 
-Tools v4.1 governs universal execution through its canonical README and skills; the root [GUIDE.md](../GUIDE.md) governs project-specific execution; the USER determines acceptance and authorization. The root [CURRENT_HANDOFF.md](../CURRENT_HANDOFF.md) records current state, not independent policy. The public [README.md](../README.md) describes the product. Historical and exploratory material under `docs/history/` and ignored local `notes/` preserves provenance and does not become a second active specification.
+Tools v4.2 governs universal execution through its canonical README and skills; the root [GUIDE.md](../GUIDE.md) governs project-specific execution; the USER determines acceptance and authorization. The root [CURRENT_HANDOFF.md](../CURRENT_HANDOFF.md) records current state, not independent policy. The public [README.md](../README.md) describes the product. Historical and exploratory material under `docs/history/` and ignored local `notes/` preserves provenance and does not become a second active specification.
 
 ## 3. Status and traceability
 

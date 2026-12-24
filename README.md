@@ -136,13 +136,13 @@ To install a debug build on a connected Android device:
 ```powershell
 adb devices
 .\nexritme_app\gradlew.bat -p nexritme_app installDebug
-adb shell am force-stop com.nexrhythm.app
-adb shell monkey -p com.nexrhythm.app -c android.intent.category.LAUNCHER 1
+adb shell am force-stop com.nexritme.app
+adb shell monkey -p com.nexritme.app -c android.intent.category.LAUNCHER 1
 ```
 
 ## Installation
 
-The published public beta is **v0.1.0-beta**, released under the historical NexRhythm identity. Download the signed APK and its SHA-256 checksum from the [historical GitHub Releases](https://github.com/fahmirizrev/NexRhythm/releases). No rebranded release has been published by M01; the application ID remains `com.nexrhythm.app` for upgrade continuity.
+The published public beta is **v0.1.0-beta**, released under the historical NexRhythm identity. Download the signed APK and its SHA-256 checksum from the [historical GitHub Releases](https://github.com/fahmirizrev/NexRhythm/releases). No rebranded release has been published by M01; the application ID remains `com.nexritme.app` for upgrade continuity.
 
 NexRitme can also be built and installed from source using the commands above.
 
@@ -152,9 +152,9 @@ NexRitme can also be built and installed from source using the commands above.
 
 Deriving BPM from user taps is a proposed capability. It is not implemented in the baseline.
 
-### Rhythm Analyzer (HIDDEN / DEFERRED; FATE TBD)
+### Rhythm Analyzer (PROMOTED; HIDDEN UNTIL ITS OWN MILESTONE)
 
-An experimental imported-audio rhythm analyzer exists in the codebase but is intentionally hidden from the user-facing application. Its musical interpretation is not reliable enough for release, particularly for complex full-mix audio, tempo ambiguity, and time-signature estimation. Whether to repair, keep hidden, or remove it remains undecided.
+An imported-audio rhythm analyzer exists in the codebase and remains intentionally hidden from the user-facing application until its dedicated post-M02 implementation milestone. The USER decided on 2026-12-25 to promote it to a product feature, with musical reliability improvements for complex full-mix audio, tempo ambiguity, and time-signature estimation deferred to that milestone.
 
 ### Odd-Meter Grouping (DEFERRED)
 
