@@ -24,3 +24,7 @@ Application behavior changes; package, Kotlin namespace, and `applicationId` cha
 ## 4. Acceptance boundary
 
 Functional behavior belongs to document 03, presentation to 04, architecture to 05 and technical contracts to 06. Distinguish protected behavior from a known defect; do not preserve a defect by silently declaring it a requirement. A defect correction requires evidence, expected behavior and USER authorization. No proposed or TBD item authorizes source implementation by itself.
+
+## 5. M03 addition (IMPLEMENTED; AWAITING USER VALIDATION)
+
+Tap tempo is implemented in M03 as a Tap trigger in the shared Tempo section that opens a Material 3 popup modal with a large tap area, live BPM readout, running tap count and Done action. It derives BPM from the last six tap intervals with a 2-second session reset and 40–240 BPM clamping, and applies the result live to the single BPM state in Basic, My Exercise and Polyrhythm while the modal is open, keeping the last BPM after dismissal and starting a fresh session each time the modal opens. The M01 exclusion in section 3 remains historical; USER validation of the M03 implementation is pending.

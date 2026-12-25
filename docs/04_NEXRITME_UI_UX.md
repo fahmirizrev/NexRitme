@@ -24,3 +24,7 @@ Presentation may be separated into cohesive screen, component, formatting and in
 ## 3. Verification
 
 Use baseline screenshots, source and device observations to compare affected screens and interaction paths. Drawer transitions, playback start/stop, active-step highlighting, tempo changes, haptics and fit-to-screen behavior on different display sizes require targeted verification. Exact spacing, font and color values remain source-owned until extracted for a scoped change. Unobserved device behavior is not considered validated.
+
+## 4. M03 tap tempo presentation (IMPLEMENTED; AWAITING USER VALIDATION)
+
+UX-TEM-02: a compact Tap trigger below the BPM slider inside `TempoSection` opens a Material 3 popup modal following `NexRitmeTheme`, reachable from Basic, My Exercise and Polyrhythm without a new screen or navigation entry. The modal shows a centered circular tap area (1:1 aspect ratio, `CircleShape`, 180 dp) with the "Tap" label in the middle and sized for repeated thumb taps, the live BPM in large type, the running tap count for the current session and a Done button; outside tap and back also dismiss it. Each tap gives circular visual flash feedback and haptics inside the modal, and no tap count row appears on the main screen. UX-TEM-01 remains unchanged.

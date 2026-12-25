@@ -21,6 +21,7 @@ Version catalog `nexritme_app/gradle/libs.versions.toml`, application Gradle fil
 | TS-ARCH-01 | Preserve one `AudioTrack` playback runtime and one authoritative trainer state owner. | Inspect `MainActivity.kt` and `RhythmAudioEngine.kt`; run unit tests and targeted device scenarios. |
 | TS-ARCH-02 | Keep any composable decomposition behavior-preserving and reviewable; M02 split is PROPOSED. | Review diff, state ownership, imports and tests before and after each extraction. |
 | TS-AUD-02 | Preserve timing calculations, denominator-aware beat duration, subdivision and polyrhythm event boundaries. | Run `RhythmAudioTimingTest`; verify audible and visual sync on device. |
+| TS-TEM-01 | Tap tempo opens a Material 3 popup modal from the Tempo section and starts a fresh `TapTempo.Session()` on open. Taps inside the modal use monotonic `SystemClock.uptimeMillis()` timestamps owned by `TrainerScreen`, a pure six-interval average in `tempo/TapTempo.kt` with a 2,000 ms reset gap, integer rounding and 40–240 clamping, updating the shared BPM state live without stopping playback and keeping the last BPM on dismissal. | Run `TapTempoTest`; verify live tap behavior in the modal on device during playback, plus dismissal and fresh-session behavior. |
 | TS-PRIV-01 | Maintain truthful disclosure of data handling and local-first behavior. | Inspect manifest, backup rules and data extraction rules; no network permission is declared in the source manifest. |
 | TS-VER-01 | Run proportionate automated and runtime checks; distinguish technical and USER acceptance. | Record exact revision, artifact, test results and device identity. |
 | TS-ENV-01 | Use canonical NexDroid for normal development and emulator-supported runtime verification. | Verify AVD identity, online transport, boot completion, image identity and ABI. |
@@ -34,7 +35,7 @@ Version catalog `nexritme_app/gradle/libs.versions.toml`, application Gradle fil
 - Backup: source manifest enables `allowBackup` with sample `backup_rules.xml` and `data_extraction_rules.xml` containing no active exclusions. Actual Android backup behavior is not verified; disclosure and policy require review. No network permission is declared in the inspected source manifest; merged manifest and actual network behavior are not verified.
 - Signing guard: release signing is conditional on four environment variables; absence does not explicitly fail the build. Fail-closed policy is a candidate correction, not implemented.
 - Hidden analyzer: `RhythmAnalyzer` was promoted to a feature by USER decision on 2026-12-25 for its own post-M02 milestone; musical reliability for complex full-mix audio, tempo ambiguity and meter estimation remains TBD until that milestone.
-- Tap tempo and odd-meter grouping: PROPOSED and DEFERRED respectively in document 03; no implementation or architecture commitment is made.
+- Tap tempo: IMPLEMENTED in M03 as a popup modal with pure interval-to-BPM calculation in `tempo/TapTempo.kt` (six-interval window, 2,000 ms reset gap, integer rounding and 40–240 clamp) and `TapTempoTest`; awaiting USER validation. Odd-meter grouping remains DEFERRED in document 03.
 - NexDroid maintenance and any change outside this repository are separate work, recorded in [CURRENT_HANDOFF.md](../CURRENT_HANDOFF.md) and not performed in M01.
 
 ## 4. Existing verification and distribution contracts

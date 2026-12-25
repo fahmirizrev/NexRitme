@@ -32,8 +32,11 @@ internal fun TempoSection(
 
     bpm: Int,
     timeSignature: TimeSignature,
+    tapCount: Int,
     onBpmChange: (Int) -> Unit,
-    onTimeSignatureChange: (TimeSignature) -> Unit
+    onTimeSignatureChange: (TimeSignature) -> Unit,
+    onOpenTapTempo: () -> Unit,
+    onTap: () -> Unit
 ) {
     val hapticFeedback = LocalHapticFeedback.current
 
@@ -115,6 +118,15 @@ internal fun TempoSection(
                 activeTrackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.72f),
                 inactiveTrackColor = MaterialTheme.colorScheme.outlineVariant
             ), modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
+        )
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        TapTempoButton(
+            bpm = bpm,
+            tapCount = tapCount,
+            onOpen = onOpenTapTempo,
+            onTap = onTap
         )
     }
 }

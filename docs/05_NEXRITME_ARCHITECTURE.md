@@ -9,7 +9,7 @@ NexRitme is a single-deployable native Android application with one `ComponentAc
 ```text
 MainActivity (SplashScreen, Compose root, Material 3 theme)
   -> TrainerScreen (remembered UI state, TrainerMode, playback LaunchedEffect)
-    -> TempoSection / TimeSignatureDropdown
+    -> TempoSection / TapTempoButton / TimeSignatureDropdown
     -> Basic: SubdivisionSection + AudioControls
     -> My Exercise: MyExerciseSection + AudioControls
     -> Polyrhythm: PolyrhythmSection + PolyrhythmPracticeSection + PolyrhythmAudioControls
@@ -27,14 +27,14 @@ This is a conceptual ownership flow, not a literal dependency graph. UI sends co
 | Activity entry | `MainActivity.kt` (thin entry point) | Installs splash screen, enables edge-to-edge, sets `NexRitmeTheme` and hosts `TrainerScreen`. |
 | UI state and orchestration | `ui/shell/TrainerScreen.kt` (`TrainerScreen`) | Single owner of `remember`-backed mode, BPM, time signature, subdivision, exercise, polyrhythm, audio-option and playback state; wires `LaunchedEffect` and `DisposableEffect` to the engine. |
 | Navigation and About | `ui/drawer/` (`DrawerTreeItem`, `AboutDialog`), `ui/tempo/TrainerHeader.kt` | Drawer selects Basic, My Exercise, Polyrhythm and About; mode change stops playback and resets `activeStep`. |
-| Tempo and meter UI | `ui/tempo/` (`TempoSection`, `TimeSignatureDropdown`) | BPM control and time-signature selection; `TimeSignature` validation lives in `audio/RhythmAudioModels.kt`. |
+| Tempo and meter UI | `ui/tempo/` (`TempoSection`, `TapTempoButton`, `TimeSignatureDropdown`) | BPM control, tap tempo trigger and popup modal, and time-signature selection; `TimeSignature` validation lives in `audio/RhythmAudioModels.kt` and pure tap calculation in `tempo/TapTempo.kt`. |
 | Mode UI | `ui/basic/`, `ui/exercise/`, `ui/polyrhythm/` | Render mode-specific controls over one shared practice surface. |
 | Practice and audio UI | `ui/practice/`, `ui/audio/` | Render frame-synchronized progress and sound option selection. |
 | Playback engine and timing | `audio/` (`RhythmAudioEngine.kt`, `RhythmAudioModels.kt`, `RhythmAudioTiming.kt`, `SampleBank.kt`, `syllablesFor.kt`) | Owns `AudioTrack`, WAV asset scheduling, live option/BPM updates, release and pure timing calculations. |
 | Theme | `ui/theme/Color.kt`, `Theme.kt`, `Type.kt` | Material 3 theme `NexRitmeTheme`. |
 | Bundled audio | `app/src/main/res/raw/` (32 WAV files) | Click, accent, voice counts 01–16, wood, snare, syllables, polyrhythm layers and note click. |
 | Hidden analyzer | `RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`, `RhythmAnalysisEngine` | Imported-audio analysis with an activity-result launcher; promoted to a feature by USER decision on 2026-12-25 for its own post-M02 milestone, hidden until then. |
-| Unit tests | `app/src/test/java/com/nexritme/app/` | `RhythmAudioTimingTest`, `RhythmAnalysisEngineTest`. |
+| Unit tests | `app/src/test/java/com/nexritme/app/` | `RhythmAudioTimingTest`, `RhythmAnalysisEngineTest`, `TapTempoTest`. |
 
 ## 4. State, lifecycle and dependency direction
 
@@ -60,6 +60,6 @@ Inspect direct/transitive callers, state ownership, visibility, imports and test
 
 - Rhythm Analyzer: promoted to a feature by USER decision on 2026-12-25 for implementation in its own post-M02 milestone; keep hidden until that milestone.
 - Fragmentation of state across composables: keep one authoritative owner during any future split; state hoisting design is PROPOSED.
-- Tap tempo: PROPOSED in document 03; no architecture commitment is made before acceptance.
+- Tap tempo: IMPLEMENTED in M03; `tempo/TapTempo.kt` holds pure interval-to-BPM calculation, `ui/tempo/TapTempoButton.kt` renders the Tap trigger and Material 3 popup modal with local dialog visibility and flash feedback, and `TrainerScreen` owns the tap session state, resets it when the modal opens and applies the result to its single BPM state. Awaiting USER validation; no second BPM state or playback runtime was introduced.
 - Odd-meter grouping: deferred; separate musical concept.
 - Privacy/backup and signing guard: see [document 06](06_NEXRITME_TECHNICAL_SPECIFICATION.md); changes require separate authorization.

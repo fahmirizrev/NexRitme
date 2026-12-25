@@ -23,7 +23,7 @@ The following requirements consolidate the documented public beta and static sou
 
 | ID | Status | Contract |
 | --- | --- | --- |
-| FR-TEM-02 | PROPOSED | Tap tempo: derive BPM from user taps. No source implementation exists at `0179a7f`; interaction, averaging window, bounds and reset policy require USER acceptance before implementation. |
+| FR-TEM-02 | IMPLEMENTED IN M03; AWAITING USER VALIDATION | Tap tempo: a Tap trigger in the shared Tempo section opens a Material 3 popup modal and starts a fresh tap session with the count at zero. Taps inside the modal record monotonic timestamps and derive BPM from the average of the last six intervals; the first tap of a session does not change BPM, a gap over 2,000 ms starts a new session, and integer rounding with 40–240 clamping applies the result to the shared BPM state live while the modal is open, including during playback. Closing the modal via Done, outside tap or back keeps the last BPM. `TapTempoTest` covers the pure calculation; device validation is pending USER review. |
 | FR-ANA-01 | ACCEPTED | Rhythm Analyzer for imported audio exists in source (`RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`, `RhythmAnalysisEngine`) with a wired activity-result launcher but currently no user-facing entry point. Promotion to a feature was decided by the USER on 2026-12-25, with implementation scheduled for its own post-M02 milestone; it remains hidden until then. |
 | FR-MET-01 | DEFERRED | Odd-meter grouping (for example `7/8 = 2+2+3`, `7/8 = 3+2+2`, `11/8 = 3+3+3+2`) is planned separately from basic time-signature support and is not user-facing. |
 
@@ -33,4 +33,4 @@ TBD: exact Voice Count behavior beyond count_16 assets; exact My Exercise contro
 
 ## 4. Traceability
 
-Use UX identifiers for presentation and TS identifiers for technical constraints. Existing unit tests cover `RhythmAudioTiming` and `RhythmAnalysisEngine` plus the template `ExampleUnitTest`; test presence does not establish execution success or complete coverage. Document 05 owns source structure and decomposition proposals.
+Use UX identifiers for presentation and TS identifiers for technical constraints. Existing unit tests cover `RhythmAudioTiming`, `RhythmAnalysisEngine` and `TapTempo`; test presence does not establish execution success or complete coverage. Document 05 owns source structure and decomposition proposals.

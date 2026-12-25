@@ -18,7 +18,7 @@ Use the required reading and reanchor rules in [AGENTS.md](AGENTS.md). The USER 
 
 NexRitme follows the documented scope in [document 02](docs/02_NEXRITME_PRODUCT_SCOPE.md) and the current milestone sequence in [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md). Preserve Basic, My Exercise and Polyrhythm, fit-to-screen training UI, timing accuracy, stable terminology, application ID `com.nexritme.app` and production signing identity unless an explicit USER decision changes them.
 
-Keep Rhythm Analyzer hidden until its dedicated post-M02 promotion milestone (the USER decided on 2026-12-25 to promote it to a feature); keep odd-meter grouping deferred; keep tap tempo PROPOSED. Require validation before exposing any experimental, deferred, or promoted-but-unbuilt functionality in the released product. An existing implementation alone is insufficient.
+Keep Rhythm Analyzer hidden until its dedicated post-M02 promotion milestone (the USER decided on 2026-12-25 to promote it to a feature); keep odd-meter grouping deferred. Tap tempo is implemented in M03 and awaits USER validation before release. Require validation before exposing any experimental, deferred, or promoted-but-unbuilt functionality in the released product. An existing implementation alone is insufficient.
 
 Development is documentation-first and specification-driven. Establish accepted product requirements, architecture boundaries, technical contracts and verification criteria before dependent implementation. Use responsibility-based modular architecture with explicit ownership and minimal necessary abstraction. Do not introduce additional modules, services, runtimes, dependencies or technology stacks without a demonstrated engineering need and applicable USER authorization.
 

@@ -148,9 +148,9 @@ NexRitme can also be built and installed from source using the commands above.
 
 ## Experimental / Deferred
 
-### Tap Tempo (PROPOSED)
+### Tap Tempo (IMPLEMENTED IN M03; AWAITING USER VALIDATION)
 
-Deriving BPM from user taps is a proposed capability. It is not implemented in the baseline.
+The Tempo section includes a Tap trigger that opens a Material 3 modal dialog with a large tap area, large live BPM readout, running tap count and a Done button. It derives BPM from the last six tap intervals with a 2-second session reset and 40–240 BPM clamping, applied live to the shared BPM state in all three modes while the dialog is open and preserved when it closes. Opening the dialog starts a fresh tap session. Device validation is pending USER review.
 
 ### Rhythm Analyzer (PROMOTED; HIDDEN UNTIL ITS OWN MILESTONE)
 

@@ -1,6 +1,7 @@
 package com.nexritme.app.ui.shell
 
 import android.app.Activity
+import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -47,6 +48,7 @@ import com.nexritme.app.audio.RhythmAudioOptions
 import com.nexritme.app.audio.RhythmAudioTiming
 import com.nexritme.app.audio.TimeSignature
 import com.nexritme.app.TrainerMode
+import com.nexritme.app.tempo.TapTempo
 import com.nexritme.app.ui.audio.AudioControls
 import com.nexritme.app.ui.audio.PolyrhythmAudioControls
 import com.nexritme.app.ui.basic.SubdivisionSection
@@ -76,6 +78,7 @@ internal fun TrainerScreen(
     val coroutineScope = rememberCoroutineScope()
 
     var bpm by remember { mutableIntStateOf(60) }
+    var tapSession by remember { mutableStateOf(TapTempo.Session()) }
     var subdivision by remember { mutableIntStateOf(2) }
     var timeSignature by remember { mutableStateOf(TimeSignature.FOUR_FOUR) }
 
@@ -696,9 +699,28 @@ internal fun TrainerScreen(
             TempoSection(
                 bpm = bpm,
                 timeSignature = timeSignature,
+                tapCount = tapSession.tapCount,
                 onBpmChange = { bpm = it.coerceIn(40, 240) },
                 onTimeSignatureChange = { selectedTimeSignature ->
                     timeSignature = selectedTimeSignature
+                },
+                onOpenTapTempo = {
+                    tapSession = TapTempo.Session()
+                },
+                onTap = {
+                    val updatedSession =
+                        TapTempo.registerTap(
+                            session = tapSession,
+                            timestampMillis =
+                                SystemClock.uptimeMillis()
+                        )
+
+                    tapSession = updatedSession
+
+                    TapTempo.bpmForSession(updatedSession)
+                        ?.let { tappedBpm ->
+                            bpm = tappedBpm
+                        }
                 })
 
 

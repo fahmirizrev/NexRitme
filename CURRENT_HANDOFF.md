@@ -34,7 +34,7 @@ M02 is the behavior-preserving split milestone approved by the USER on 2026-12-2
 
 - Released modes: Basic, My Exercise, Polyrhythm; BPM 40–240; time signature numerator 2–24 with denominators 2, 4, 8, 16; custom `AudioTrack` engine with 32 bundled WAV assets.
 - `MainActivity.kt` is 2,805 lines as-is at `0179a7f`; splitting it per section is PROPOSED for M02, not authorized in M01.
-- Tap tempo is PROPOSED with no source implementation at `0179a7f`.
+- Tap tempo is IMPLEMENTED in M03 as a Material 3 popup modal (`tempo/TapTempo.kt` pure calculation, `ui/tempo/TapTempoButton.kt` Tap trigger and modal, `TrainerScreen` tap session state and live shared BPM wiring), accepted by the USER on 2026-12-25 after reviewer inspection, clean verification and NexDroid runtime validation of the popup modal with perfect-circle tap area.
 - Rhythm Analyzer (`RhythmAnalyzer.kt`, `RhythmAnalyzerActivity.kt`) is promoted to a feature by USER decision on 2026-12-25, with implementation in its own milestone after M02; it remains hidden until then.
 - Odd-meter grouping remains deferred and is separate from basic time-signature support.
 - No application source, audio behavior, timing, UI, dependencies, signing configuration, tag or release was changed by M01 Slice 1.
@@ -52,6 +52,10 @@ M02 is the behavior-preserving split milestone approved by the USER on 2026-12-2
 
 M01 was implemented in three USER-validated slices on 2026-12-24 and closed out the same day on explicit USER instruction. Slice 1 changed documentation only. Slice 3 verification after the directory rename: GRADLE TEST PASS (26 tasks, 26 executed) and GRADLE ASSEMBLEDEBUG PASS (38 tasks, 18 executed), debug APK produced under `nexritme_app/app/build/outputs/apk/debug/`. All application files moved as pure renames with zero content diff; application behavior is unchanged. Lint and device runtime were not run in M01.
 
+## M03 implementation (ACCEPTED by USER 2026-12-25)
+
+M03 tap tempo was implemented from clean `main` at `64736e6` and left uncommitted for reviewer inspection. A Tap trigger in the Tempo section opens a Material 3 popup modal with a large labeled tap area, large live BPM readout, running tap count, Done button and outside-tap/back dismissal; opening it resets the tap session to zero. `TrainerScreen` owns the tap session state built from monotonic `SystemClock.uptimeMillis()` timestamps, uses a six-interval average window, a 2,000 ms session reset gap, integer rounding and 40–240 BPM clamping, and writes the result into its single BPM state so playback continues live without stop or restart and the last BPM remains after dismissal. `TapTempoTest` covers stable taps, window average, gap reset, lower/upper clamping and the first tap with no BPM change. Reviewer inspection confirmed scope and wiring; clean `test` + `assembleDebug` + `lintDebug` PASS with 54/54 tasks executed; the USER runtime-validated the modal in NexDroid (perfect-circle tap area by USER decision) and accepted M03 on 2026-12-25, then authorized closeout.
+
 ## Continuation
 
-M02 is complete: Slices 1–5 are accepted by the USER and closed out. Next in queue: M03 tap tempo implementation, the dedicated Rhythm Analyzer promotion milestone, and M04 for the next release.
+M02 is complete: Slices 1–5 are accepted by the USER and closed out. M03 tap tempo is accepted by the USER and closed out. Next in queue after M03: the dedicated Rhythm Analyzer promotion milestone, and M04 for the next release.
