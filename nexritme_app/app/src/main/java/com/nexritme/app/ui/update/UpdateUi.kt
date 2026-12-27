@@ -14,10 +14,15 @@ import android.provider.Settings
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -198,6 +203,7 @@ internal fun UpdateHost() {
 }
 
 /** Update settings shown inside the About dialog. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun UpdateSettingsSection() {
     val context = LocalContext.current
@@ -213,9 +219,44 @@ internal fun UpdateSettingsSection() {
         color = MaterialTheme.colorScheme.onSurface,
         fontSize = 13.sp
     )
+    val modes = listOf(
+        UpdateMode.TELL_ME to "Tell me",
+        UpdateMode.DOWNLOAD_ASK to "Wi-Fi first",
+        UpdateMode.AUTO_INSTALL to "Auto"
+    )
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        modes.forEachIndexed { index, (value, label) ->
+            SegmentedButton(
+                selected = mode == value,
+                onClick = {
+                    mode = value
+                    UpdatePrefs.setMode(context, value)
+                },
+                shape = SegmentedButtonDefaults.itemShape(
+                    index = index, count = modes.size
+                )
+            ) { Text(label, fontSize = 12.sp) }
+        }
+    }
+    Spacer(Modifier.height(6.dp))
+    Text(
+        text = when (mode) {
+            UpdateMode.TELL_ME ->
+                "Notify me when a new version is on GitHub. " +
+                    "Nothing downloads until I say so."
+            UpdateMode.DOWNLOAD_ASK ->
+                "Download the update on Wi-Fi, then ask me " +
+                    "before installing."
+            UpdateMode.AUTO_INSTALL ->
+                "Download on Wi-Fi and start installing " +
+                    "automatically when an update arrives."
+        },
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontSize = 12.sp
+    )
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text = "Check automatically (daily, via GitHub)",
+            text = "Daily check",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 12.sp,
             modifier = Modifier.weight(1f)
@@ -228,27 +269,8 @@ internal fun UpdateSettingsSection() {
             }
         )
     }
-    listOf(
-        UpdateMode.TELL_ME to "Tell me",
-        UpdateMode.DOWNLOAD_ASK to "Download on Wi-Fi, then ask",
-        UpdateMode.AUTO_INSTALL to "Install automatically"
-    ).forEach { (value, label) ->
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            RadioButton(
-                selected = mode == value,
-                onClick = {
-                    mode = value
-                    UpdatePrefs.setMode(context, value)
-                }
-            )
-            Text(
-                text = label,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 12.sp
-            )
-        }
-    }
-    TextButton(
+    OutlinedButton(
+        modifier = Modifier.fillMaxWidth(),
         enabled = !checking,
         onClick = {
             checking = true
