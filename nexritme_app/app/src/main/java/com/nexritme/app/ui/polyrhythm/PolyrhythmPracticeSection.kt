@@ -26,6 +26,15 @@ internal fun PolyrhythmPracticeSection(
         modifier = modifier.fillMaxWidth().padding(vertical = 12.dp)
     ) {
         PolyrhythmTimelineRow(
+            label = "METRONOME",
+            detail = "Reference",
+            pulseCount = timeSignature.numerator,
+            activeStep = if (isRunning) currentBeatIndex else -1
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        PolyrhythmTimelineRow(
             label = "LAYER A",
             detail = "$layerA PULSES",
             pulseCount = layerA,

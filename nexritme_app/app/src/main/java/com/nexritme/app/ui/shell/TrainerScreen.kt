@@ -658,54 +658,26 @@ internal fun TrainerScreen(
                         fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.onBackground, lineHeight = 96.sp
                     )
-                    Spacer(Modifier.height(10.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            "−", fontSize = 20.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier
-                                .clickable {
-                                    polyrhythmLayerA = (polyrhythmLayerA - 1).coerceAtLeast(2)
-                                }
-                                .padding(horizontal = 10.dp)
-                        )
-                        Text(
-                            "Layer A", fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Text(
-                            "+", fontSize = 20.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier
-                                .clickable {
-                                    polyrhythmLayerA = (polyrhythmLayerA + 1).coerceAtMost(8)
-                                }
-                                .padding(horizontal = 10.dp)
-                        )
-                        Spacer(Modifier.width(24.dp))
-                        Text(
-                            "−", fontSize = 20.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier
-                                .clickable {
-                                    polyrhythmLayerB = (polyrhythmLayerB - 1).coerceAtLeast(2)
-                                }
-                                .padding(horizontal = 10.dp)
-                        )
-                        Text(
-                            "Layer B", fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Text(
-                            "+", fontSize = 20.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier
-                                .clickable {
-                                    polyrhythmLayerB = (polyrhythmLayerB + 1).coerceAtMost(8)
-                                }
-                                .padding(horizontal = 10.dp)
-                        )
+                    Spacer(Modifier.height(14.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Row(modifier = Modifier.fillMaxWidth()) {
+                        LayerStepCell("−", Modifier.weight(1f)) {
+                            polyrhythmLayerA = (polyrhythmLayerA - 1).coerceAtLeast(2)
+                        }
+                        CellDivider()
+                        LayerStepCell("+", Modifier.weight(1f)) {
+                            polyrhythmLayerA = (polyrhythmLayerA + 1).coerceAtMost(8)
+                        }
+                        CellDivider()
+                        LayerStepCell("−", Modifier.weight(1f)) {
+                            polyrhythmLayerB = (polyrhythmLayerB - 1).coerceAtLeast(2)
+                        }
+                        CellDivider()
+                        LayerStepCell("+", Modifier.weight(1f)) {
+                            polyrhythmLayerB = (polyrhythmLayerB + 1).coerceAtMost(8)
+                        }
                     }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     Spacer(Modifier.height(18.dp))
                 }
                 Text(
@@ -1051,4 +1023,28 @@ private fun CellDivider() {
         Modifier.width(1.dp).height(50.dp)
             .background(MaterialTheme.colorScheme.outlineVariant)
     )
+}
+
+
+@Composable
+private fun LayerStepCell(label: String, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier = modifier.height(56.dp).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            label, fontSize = 26.sp, fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+    }
+}
+
+@Composable
+private fun LayerLabelCell(label: String, modifier: Modifier) {
+    Box(modifier = modifier.height(56.dp), contentAlignment = Alignment.Center) {
+        Text(
+            label, fontSize = 15.sp, fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
 }
