@@ -116,10 +116,10 @@ jobs:
             capture {
               print
             }
-          ' docs/CHANGELOG.md > release-notes.md
+          ' CHANGELOG.md > release-notes.md
 
           if [[ ! -s release-notes.md ]]; then
-            echo "Release notes for ${VERSION} were not found in docs/CHANGELOG.md."
+            echo "Release notes for ${VERSION} were not found in CHANGELOG.md."
             exit 1
           fi
 

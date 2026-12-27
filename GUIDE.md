@@ -95,6 +95,6 @@ Use mainline development with historical branches. `main` is the sole active dev
 
 ## Release and maintenance
 
-Follow the [release contract](docs/06_NEXRITME_TECHNICAL_SPECIFICATION.md#release-contract). Freeze the accepted candidate before release work. Verify identity, versioning, stable production signing, the actual signed artifact, installation, supported-device runtime behavior, documentation and repository hygiene. Update [release history](docs/CHANGELOG.md) with factual entries. Tag only after release acceptance and with publication authorization. Keep unrelated features out of release cutover and stabilization.
+Follow the [release contract](docs/06_NEXRITME_TECHNICAL_SPECIFICATION.md#release-contract). Freeze the accepted candidate before release work. Verify identity, versioning, stable production signing, the actual signed artifact, installation, supported-device runtime behavior, documentation and repository hygiene. Update [release history](CHANGELOG.md) with factual entries. Tag only after release acceptance and with publication authorization. Keep unrelated features out of release cutover and stabilization.
 
 Use GitHub Issues, changelog entries, release notes and the root `CURRENT_HANDOFF.md` for normal maintenance. Keep temporary task progress out of this guide and the agent entry point.
