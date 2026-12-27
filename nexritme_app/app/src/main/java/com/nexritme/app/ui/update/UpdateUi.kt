@@ -213,12 +213,6 @@ internal fun UpdateSettingsSection() {
     var status by remember { mutableStateOf<String?>(null) }
     var checking by remember { mutableStateOf(false) }
 
-    Spacer(Modifier.height(16.dp))
-    Text(
-        text = "Updates",
-        color = MaterialTheme.colorScheme.onSurface,
-        fontSize = 13.sp
-    )
     val modes = listOf(
         UpdateMode.TELL_ME to "Tell me",
         UpdateMode.DOWNLOAD_ASK to "Wi-Fi first",

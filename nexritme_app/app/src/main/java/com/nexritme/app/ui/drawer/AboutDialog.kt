@@ -2,168 +2,311 @@ package com.nexritme.app.ui.drawer
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import com.nexritme.app.BuildConfig
+import com.nexritme.app.R
 import com.nexritme.app.ui.update.UpdateSettingsSection
 
+private enum class AboutSheet { UPDATES, SUPPORT, LICENSE }
+
+/**
+ * About dialog following the NexPlay baseline: custom dialog surface,
+ * logo header, divider-separated info rows. Each chevron opens its own
+ * modal: Version opens Updates, Developed by opens Support, License
+ * opens the GPL text.
+ */
 @Composable
 internal fun AboutDialog(
     showAboutDialog: Boolean,
     onDismissRequest: () -> Unit
 ) {
-    if (showAboutDialog) {
-        AlertDialog(
-            onDismissRequest = onDismissRequest,
-            title = {
-                Text(
-                    text = "NexRitme",
-                    fontWeight = FontWeight.SemiBold
+    if (!showAboutDialog) return
+    var sheet by remember { mutableStateOf<AboutSheet?>(null) }
+
+    Dialog(onDismissRequest = onDismissRequest) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(28.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp
+        ) {
+            Column(
+                modifier = Modifier.padding(
+                    start = 26.dp, top = 26.dp, end = 26.dp, bottom = 18.dp
                 )
-            },
-            text = {
-                Column {
-                    Text(
-                        text = "Rhythm training, made clear.",
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.Medium
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        painter = painterResource(id = R.drawable.nexritme_logo),
+                        contentDescription = "NexRitme logo",
+                        modifier = Modifier
+                            .size(74.dp)
+                            .clip(RoundedCornerShape(22.dp)),
+                        contentScale = ContentScale.Crop
                     )
-
-                    Spacer(
-                        modifier = Modifier.height(12.dp)
-                    )
-
-                    Text(
-                        text =
-                            "A native Android rhythm trainer for " +
-                                    "subdivisions, custom exercises, " +
-                                    "and polyrhythms.",
-                        color =
-                            MaterialTheme.colorScheme
-                                .onSurfaceVariant,
-                        fontSize = 13.sp
-                    )
-
-                    Spacer(
-                        modifier = Modifier.height(16.dp)
-                    )
-
-                    Text(
-                        text =
-                            "Version ${BuildConfig.VERSION_NAME}",
-                        color =
-                            MaterialTheme.colorScheme
-                                .onSurfaceVariant,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-
-                    Spacer(
-                        modifier = Modifier.height(4.dp)
-                    )
-
-                    Text(
-                        text = "Developed by FRIZDEV",
-                        color =
-                            MaterialTheme.colorScheme
-                                .onSurfaceVariant,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-
-                    Spacer(
-                        modifier = Modifier.height(4.dp)
-                    )
-
-                    Text(
-                        text =
-                            "Built with Kotlin & Jetpack Compose",
-                        color =
-                            MaterialTheme.colorScheme
-                                .onSurfaceVariant,
-                        fontSize = 12.sp
-                    )
-
-                    UpdateSettingsSection()
-
-                    Spacer(
-                        modifier = Modifier.height(16.dp)
-                    )
-
-                    Text(
-                        text = "Support",
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-
-                    val context = LocalContext.current
-                    fun openSupport(url: String) {
-                        context.startActivity(
-                            Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                    Spacer(Modifier.width(20.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text = "NexRitme",
+                            style = MaterialTheme.typography.headlineSmall
+                                .copy(fontWeight = FontWeight.ExtraBold)
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = "Rhythm Training, Made Clear",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    listOf(
-                        "Saweria" to "https://saweria.co/fhmrzrv",
-                        "Trakteer" to "https://trakteer.id/fhmrzrv",
-                        "Ko-fi" to "https://ko-fi.com/fhmrzrv"
-                    ).forEachIndexed { index, (label, url) ->
-                        if (index > 0) {
-                            HorizontalDivider(
-                                color = MaterialTheme.colorScheme
-                                    .outlineVariant
-                            )
-                        }
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { openSupport(url) }
-                                .padding(vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = label,
-                                color = MaterialTheme.colorScheme
-                                    .onSurfaceVariant,
-                                fontSize = 13.sp,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Text(
-                                text = "\u203a",
-                                color = MaterialTheme.colorScheme
-                                    .onSurfaceVariant,
-                                fontSize = 16.sp
-                            )
-                        }
-                    }
                 }
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = onDismissRequest
+
+                Spacer(Modifier.height(24.dp))
+                AboutDivider()
+                Text(
+                    text = "A native Android rhythm trainer for " +
+                        "subdivisions, custom exercises, and polyrhythms.\n" +
+                        "Offline practice. No account.",
+                    modifier = Modifier.padding(vertical = 18.dp),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                AboutDivider()
+                AboutInfoRow(
+                    icon = Icons.Outlined.Info,
+                    title = "Version",
+                    subtitle = BuildConfig.VERSION_NAME,
+                    onClick = { sheet = AboutSheet.UPDATES }
+                )
+                AboutDivider()
+                AboutInfoRow(
+                    icon = Icons.Outlined.Person,
+                    title = "Developed by",
+                    subtitle = "FRIZDEV",
+                    onClick = { sheet = AboutSheet.SUPPORT }
+                )
+                AboutDivider()
+                AboutInfoRow(
+                    icon = Icons.Outlined.Description,
+                    title = "License",
+                    subtitle = "GNU GPL v3.0 only\nCopyright © 2026 FRIZDEV",
+                    onClick = { sheet = AboutSheet.LICENSE }
+                )
+                AboutDivider()
+                Spacer(Modifier.height(14.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
                 ) {
-                    Text("Close")
+                    TextButton(onClick = onDismissRequest) { Text("Close") }
                 }
             }
+        }
+    }
+
+    when (sheet) {
+        AboutSheet.UPDATES -> AboutSheetDialog(
+            title = "Updates",
+            onDismiss = { sheet = null }
+        ) { UpdateSettingsSection() }
+        AboutSheet.SUPPORT -> AboutSheetDialog(
+            title = "Support",
+            onDismiss = { sheet = null }
+        ) { SupportLinks() }
+        AboutSheet.LICENSE -> AboutSheetDialog(
+            title = "GNU GPL v3.0",
+            onDismiss = { sheet = null }
+        ) { LicenseText() }
+        null -> Unit
+    }
+}
+
+@Composable
+private fun AboutSheetDialog(
+    title: String,
+    onDismiss: () -> Unit,
+    content: @Composable () -> Unit
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(28.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp
+        ) {
+            Column(
+                modifier = Modifier.padding(
+                    start = 26.dp, top = 26.dp, end = 26.dp, bottom = 18.dp
+                )
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.headlineSmall
+                        .copy(fontWeight = FontWeight.ExtraBold)
+                )
+                Spacer(Modifier.height(8.dp))
+                content()
+                Spacer(Modifier.height(14.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    TextButton(onClick = onDismiss) { Text("Close") }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SupportLinks() {
+    val context = LocalContext.current
+    Text(
+        text = "Free and open source. If it helps your practice, " +
+            "a coffee keeps it going.",
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+    Spacer(Modifier.height(8.dp))
+    listOf(
+        "Saweria" to "https://saweria.co/fhmrzrv",
+        "Trakteer" to "https://trakteer.id/fhmrzrv",
+        "Ko-fi" to "https://ko-fi.com/fhmrzrv"
+    ).forEachIndexed { index, (label, url) ->
+        if (index > 0) AboutDivider()
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable {
+                    context.startActivity(
+                        Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                    )
+                }
+                .padding(vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleMedium
+                    .copy(fontWeight = FontWeight.Bold),
+                modifier = Modifier.weight(1f)
+            )
+            Icon(
+                imageVector = Icons.Filled.ChevronRight,
+                contentDescription = null,
+                modifier = Modifier.size(30.dp),
+                tint = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
+}
+
+@Composable
+private fun LicenseText() {
+    val context = LocalContext.current
+    val text = remember {
+        context.resources.openRawResource(R.raw.gpl_3_0)
+            .bufferedReader().use { it.readText() }
+    }
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier
+            .heightIn(max = 420.dp)
+            .verticalScroll(rememberScrollState())
+    )
+}
+
+@Composable
+private fun AboutInfoRow(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 18.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            modifier = Modifier.size(28.dp),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.width(18.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium
+                    .copy(fontWeight = FontWeight.Bold)
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Icon(
+            imageVector = Icons.Filled.ChevronRight,
+            contentDescription = null,
+            modifier = Modifier.size(30.dp),
+            tint = MaterialTheme.colorScheme.onSurface
         )
     }
+}
+
+@Composable
+private fun AboutDivider() {
+    Surface(
+        modifier = Modifier.fillMaxWidth().height(1.dp),
+        color = MaterialTheme.colorScheme.outlineVariant,
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp
+    ) {}
 }
