@@ -39,12 +39,62 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.nexritme.app.BuildConfig
 import com.nexritme.app.R
 import com.nexritme.app.ui.update.UpdateSettingsSection
+
+
+/**
+ * NexPlay typography scale, scoped to About only by USER decision
+ * (2026-12-27): the rest of NexRitme keeps its own type. Manrope is
+ * licensed under the SIL Open Font License 1.1.
+ */
+@OptIn(ExperimentalTextApi::class)
+private val AboutManrope = FontFamily(
+    Font(R.font.manrope_variable, FontWeight.Normal,
+        variationSettings = FontVariation.Settings(FontVariation.weight(400))),
+    Font(R.font.manrope_variable, FontWeight.Medium,
+        variationSettings = FontVariation.Settings(FontVariation.weight(500))),
+    Font(R.font.manrope_variable, FontWeight.SemiBold,
+        variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+    Font(R.font.manrope_variable, FontWeight.Bold,
+        variationSettings = FontVariation.Settings(FontVariation.weight(700))),
+    Font(R.font.manrope_variable, FontWeight.ExtraBold,
+        variationSettings = FontVariation.Settings(FontVariation.weight(800)))
+)
+
+private val AboutTypography = Typography(
+    headlineSmall = TextStyle(
+        fontFamily = AboutManrope, fontWeight = FontWeight.Medium,
+        fontSize = 22.sp, letterSpacing = 0.sp
+    ),
+    titleMedium = TextStyle(
+        fontFamily = AboutManrope, fontWeight = FontWeight.Medium,
+        fontSize = 15.sp, letterSpacing = 0.sp
+    ),
+    bodyLarge = TextStyle(
+        fontFamily = AboutManrope, fontWeight = FontWeight.Normal,
+        fontSize = 13.sp, lineHeight = 16.9.sp, letterSpacing = 0.sp
+    ),
+    bodySmall = TextStyle(
+        fontFamily = AboutManrope, fontWeight = FontWeight.Normal,
+        fontSize = 13.sp, lineHeight = 17.sp, letterSpacing = 0.sp
+    ),
+    labelLarge = TextStyle(
+        fontFamily = AboutManrope, fontWeight = FontWeight.Medium,
+        fontSize = 13.sp, letterSpacing = 0.sp
+    )
+)
 
 private enum class AboutSheet { UPDATES, SUPPORT, LICENSE }
 
@@ -61,6 +111,11 @@ internal fun AboutDialog(
 ) {
     if (!showAboutDialog) return
     var sheet by remember { mutableStateOf<AboutSheet?>(null) }
+
+    MaterialTheme(
+        colorScheme = MaterialTheme.colorScheme,
+        typography = AboutTypography
+    ) {
 
     Dialog(onDismissRequest = onDismissRequest) {
         Surface(
@@ -157,6 +212,7 @@ internal fun AboutDialog(
             onDismiss = { sheet = null }
         ) { LicenseText() }
         null -> Unit
+    }
     }
 }
 
