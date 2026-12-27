@@ -169,6 +169,14 @@ Examples:
 
 It is not currently user-facing.
 
+## Updates
+
+NexRitme updates itself from GitHub Releases, Maglev-style: it checks `api.github.com` once a day (with a github.com fallback when the API is rate-limited), verifies the downloaded APK against the release SHA-256 checksum, and installs only after verification.
+
+Three modes in About → Updates: Tell me (notify only), Download on Wi-Fi then ask, and Install automatically; automatic checking can be turned off, and Check now runs a manual check.
+
+The update check is the only network use: GitHub sees the device IP address and app version, no account or practice data is sent, and core practice works fully offline.
+
 ## Developer
 
 Developed by **FRIZDEV**.

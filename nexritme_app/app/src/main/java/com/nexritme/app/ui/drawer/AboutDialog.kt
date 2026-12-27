@@ -15,6 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nexritme.app.BuildConfig
+import com.nexritme.app.ui.update.UpdateSettingsSection
 
 @Composable
 internal fun AboutDialog(
@@ -92,6 +93,8 @@ internal fun AboutDialog(
                                 .onSurfaceVariant,
                         fontSize = 12.sp
                     )
+
+                    UpdateSettingsSection()
                 }
             },
             confirmButton = {

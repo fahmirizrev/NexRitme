@@ -60,6 +60,7 @@ import com.nexritme.app.ui.polyrhythm.PolyrhythmSection
 import com.nexritme.app.ui.practice.PracticeSection
 import com.nexritme.app.ui.tempo.TempoSection
 import com.nexritme.app.ui.tempo.TrainerHeader
+import com.nexritme.app.ui.update.UpdateHost
 import kotlinx.coroutines.launch
 
 
@@ -543,6 +544,8 @@ internal fun TrainerScreen(
         showAboutDialog = showAboutDialog,
         onDismissRequest = { showAboutDialog = false }
     )
+
+    UpdateHost()
 
     ModalNavigationDrawer(
         drawerState = drawerState, drawerContent = {
