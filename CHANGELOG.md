@@ -4,6 +4,14 @@ All notable changes to NexRitme are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Four-tab edge-to-edge shell (Basic, Exercise, Polyrhythm, Analyzer) with hero BPM, bottom bar, and Settings modal holding a Theme dropdown and About.
+- Six Greek-named themes: Nyx (default), Thalassa, Chloris, Helios, Selene, Eos.
+- Rhythm Analyzer tab: system picker for audio and video with immediate analysis, plus LIVE microphone BPM estimation (device accuracy pending validation).
+- Background updater from GitHub Releases with SHA-256 verification and one kill switch (install chain pending validation), and support links including Star on GitHub.
+- Version line corrected: first release v1.0.0 (historically written v0.1.0-beta, tag and release unchanged, branch `1.0.0` at that commit); current development is 2.0.0-dev on .
+
 ### Changed
 
 - Rebranded public documentation and repository presentation from NexRhythm to NexRitme.

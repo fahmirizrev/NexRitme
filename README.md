@@ -142,19 +142,19 @@ adb shell monkey -p com.nexritme.app -c android.intent.category.LAUNCHER 1
 
 ## Installation
 
-The published public beta is **v0.1.0-beta**, released under the historical NexRhythm identity. Download the signed APK and its SHA-256 checksum from the [historical GitHub Releases](https://github.com/fahmirizrev/NexRhythm/releases). No rebranded release has been published by M01; the application ID remains `com.nexritme.app` for upgrade continuity.
+The first release was v1.0.0, mistakenly written v0.1.0-beta in the historical tag and release, which remain unchanged; branch `1.0.0` marks that release commit. The current line on `main` is **2.0.0-dev** (not yet released): new four-tab shell (Basic, Exercise, Polyrhythm, Analyzer), six Greek-named themes (Nyx, Thalassa, Chloris, Helios, Selene, Eos), and a background updater. The application ID is `com.nexritme.app`.
 
 NexRitme can also be built and installed from source using the commands above.
 
 ## Experimental / Deferred
 
-### Tap Tempo (IMPLEMENTED IN M03; AWAITING USER VALIDATION)
+### Tap Tempo
 
-The Tempo section includes a Tap trigger that opens a Material 3 modal dialog with a large tap area, large live BPM readout, running tap count and a Done button. It derives BPM from the last six tap intervals with a 2-second session reset and 40–240 BPM clamping, applied live to the shared BPM state in all three modes while the dialog is open and preserved when it closes. Opening the dialog starts a fresh tap session. Device validation is pending USER review.
+Tapping the hero BPM number or TAP TEMPO opens a Material 3 modal dialog with a large tap area, large live BPM readout, running tap count and a Done button. It derives BPM from the last six tap intervals with a 2-second session reset and 40–240 BPM clamping, applied live to the shared BPM state while the dialog is open and preserved when it closes. Opening the dialog starts a fresh tap session.
 
-### Rhythm Analyzer (PROMOTED; HIDDEN UNTIL ITS OWN MILESTONE)
+### Rhythm Analyzer
 
-An imported-audio rhythm analyzer exists in the codebase and remains intentionally hidden from the user-facing application until its dedicated post-M02 implementation milestone. The USER decided on 2026-12-25 to promote it to a product feature, with musical reliability improvements for complex full-mix audio, tempo ambiguity, and time-signature estimation deferred to that milestone.
+Analyzer is the fourth bottom-bar tab. SELECT FILE opens the system picker for audio and video; selecting a file analyzes its audio track immediately and shows segments with time range, BPM, meter and confidence, and USE applies the result to the trainer. LIVE listens through the microphone and updates the BPM estimate while listening; its accuracy on device is still pending validation.
 
 ### Odd-Meter Grouping (DEFERRED)
 
@@ -171,9 +171,9 @@ It is not currently user-facing.
 
 ## Updates
 
-NexRitme updates itself from GitHub Releases, Maglev-style: it checks `api.github.com` once a day (with a github.com fallback when the API is rate-limited), verifies the downloaded APK against the release SHA-256 checksum, and installs only after verification.
+NexRitme updates itself from GitHub Releases: it checks `api.github.com` once a day (with a github.com fallback when the API is rate-limited), downloads the new APK, verifies it against the release SHA-256 checksum, and installs it in the background, deferred while practice is running. A release without a checksum asset is refused.
 
-Three modes in About → Updates: Tell me (notify only), Download on Wi-Fi then ask, and Install automatically; automatic checking can be turned off, and Check now runs a manual check.
+About → Version → Updates holds one kill switch: turn automatic updates off and NexRitme never checks; Check now runs a manual check.
 
 The update check is the only network use: GitHub sees the device IP address and app version, no account or practice data is sent, and core practice works fully offline.
 

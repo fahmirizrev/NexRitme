@@ -121,7 +121,7 @@ internal fun AboutDialog(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surface,
+            color = MaterialTheme.colorScheme.background,
             tonalElevation = 0.dp,
             shadowElevation = 0.dp
         ) {
@@ -226,7 +226,7 @@ private fun AboutSheetDialog(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surface,
+            color = MaterialTheme.colorScheme.background,
             tonalElevation = 0.dp,
             shadowElevation = 0.dp
         ) {
@@ -259,12 +259,13 @@ private fun SupportLinks() {
     val context = LocalContext.current
     Text(
         text = "Free and open source. If it helps your practice, " +
-            "a coffee keeps it going.",
+            "a star or a coffee keeps it going.",
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Spacer(Modifier.height(8.dp))
     listOf(
+        "Star on GitHub" to "https://github.com/fahmirizrev/NexRitme",
         "Saweria" to "https://saweria.co/fhmrzrv",
         "Trakteer" to "https://trakteer.id/fhmrzrv",
         "Ko-fi" to "https://ko-fi.com/fhmrzrv"

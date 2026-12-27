@@ -22,7 +22,7 @@ Version catalog `nexritme_app/gradle/libs.versions.toml`, application Gradle fil
 | TS-ARCH-02 | Keep any composable decomposition behavior-preserving and reviewable; M02 split is PROPOSED. | Review diff, state ownership, imports and tests before and after each extraction. |
 | TS-AUD-02 | Preserve timing calculations, denominator-aware beat duration, subdivision and polyrhythm event boundaries. | Run `RhythmAudioTimingTest`; verify audible and visual sync on device. |
 | TS-TEM-01 | Tap tempo opens a Material 3 popup modal from the Tempo section and starts a fresh `TapTempo.Session()` on open. Taps inside the modal use monotonic `SystemClock.uptimeMillis()` timestamps owned by `TrainerScreen`, a pure six-interval average in `tempo/TapTempo.kt` with a 2,000 ms reset gap, integer rounding and 40–240 clamping, updating the shared BPM state live without stopping playback and keeping the last BPM on dismissal. | Run `TapTempoTest`; verify live tap behavior in the modal on device during playback, plus dismissal and fresh-session behavior. |
-| TS-PRIV-01 | Maintain truthful disclosure of data handling and local-first behavior. | Inspect manifest, backup rules and data extraction rules; the only declared network use is the GitHub update check (INTERNET, POST_NOTIFICATIONS and REQUEST_INSTALL_PACKAGES for the self-updater). |
+| TS-PRIV-01 | Maintain truthful disclosure of data handling and local-first behavior. | Inspect manifest, backup rules and data extraction rules; the only declared network use is the GitHub update check (INTERNET, REQUEST_INSTALL_PACKAGES and UPDATE_PACKAGES_WITHOUT_USER_ACTION for the background self-updater). |
 | TS-VER-01 | Run proportionate automated and runtime checks; distinguish technical and USER acceptance. | Record exact revision, artifact, test results and device identity. |
 | TS-ENV-01 | Use canonical NexDroid for normal development and emulator-supported runtime verification. | Verify AVD identity, online transport, boot completion, image identity and ABI. |
 | TS-ENV-02 | Preserve shared host configuration, installed applications and persistent guest data. | Target-specific deployment and persistence checks; no unauthorized host or guest changes. |
@@ -32,9 +32,9 @@ Version catalog `nexritme_app/gradle/libs.versions.toml`, application Gradle fil
 ## 3. Open technical decisions
 
 - Signing and secrets: Gradle signing properties were renamed to `NEXRITME_RELEASE_*` and GitHub Actions secret references to `NEXRITME_*` in M02 Slice 4 (replacing historical `NEXRHYTHM_*`). The USER will create the new `NEXRITME_*` GitHub secrets before the next release, and release signing remains conditional on those environment variables.
-- Backup: source manifest enables `allowBackup` with sample `backup_rules.xml` and `data_extraction_rules.xml` containing no active exclusions. Actual Android backup behavior is not verified; disclosure and policy require review. The source manifest declares INTERNET, POST_NOTIFICATIONS and REQUEST_INSTALL_PACKAGES solely for the Maglev-style self-updater (daily GitHub Releases check that can be turned off, SHA-256 verification before install); merged manifest and actual network behavior are not yet verified.
+- Backup: source manifest enables `allowBackup` with sample `backup_rules.xml` and `data_extraction_rules.xml` containing no active exclusions. Actual Android backup behavior is not verified; disclosure and policy require review. The source manifest declares INTERNET, REQUEST_INSTALL_PACKAGES and UPDATE_PACKAGES_WITHOUT_USER_ACTION solely for the background self-updater (daily GitHub Releases check behind a kill switch, SHA-256 verification before install, install deferred while practice is running); merged manifest and actual network behavior are not yet verified.
 - Signing guard: release signing is conditional on four environment variables; absence does not explicitly fail the build. Fail-closed policy is a candidate correction, not implemented.
-- Hidden analyzer: `RhythmAnalyzer` was promoted to a feature by USER decision on 2026-12-25 for its own post-M02 milestone; musical reliability for complex full-mix audio, tempo ambiguity and meter estimation remains TBD until that milestone.
+- Analyzer: promoted by USER decision on 2026-12-25 and user-facing since 2026-12-28; musical reliability for complex full-mix audio, tempo ambiguity, meter estimation and LIVE microphone accuracy remains pending device validation.
 - Tap tempo: IMPLEMENTED in M03 as a popup modal with pure interval-to-BPM calculation in `tempo/TapTempo.kt` (six-interval window, 2,000 ms reset gap, integer rounding and 40–240 clamp) and `TapTempoTest`; awaiting USER validation. Odd-meter grouping remains DEFERRED in document 03.
 - NexDroid maintenance and any change outside this repository are separate work, recorded in [CURRENT_HANDOFF.md](../CURRENT_HANDOFF.md) and not performed in M01.
 
@@ -122,7 +122,7 @@ Trainer state is in-memory Compose state and is not automatically equivalent to 
 
 ### Imported Audio
 
-The hidden Rhythm Analyzer can decode a user-selected local audio URI through `MediaExtractor` and `MediaCodec`. Promotion to a feature was decided by the USER on 2026-12-25 for its own post-M02 milestone; it has no user-facing entry point until then, and exposing it requires updating data-handling disclosure before release.
+The Rhythm Analyzer tab decodes a user-selected local audio or video URI through `MediaExtractor` and `MediaCodec`, analyzing immediately on selection; media stays on device. LIVE mode uses the microphone (`RECORD_AUDIO`) for a rolling BPM estimate; audio is not stored or sent.
 
 ### User Control
 

@@ -4,6 +4,7 @@ internal enum class TrainerMode(
     val label: String
 ) {
     BASIC("Basic"),
-    MY_EXERCISE("My Exercise"),
-    POLYRHYTHM("Polyrhythm")
+    MY_EXERCISE("Exercise"),
+    POLYRHYTHM("Polyrhythm"),
+    ANALYZER("Analyzer")
 }

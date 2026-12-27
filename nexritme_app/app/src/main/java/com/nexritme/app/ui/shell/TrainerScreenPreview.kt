@@ -9,9 +9,7 @@ import com.nexritme.app.ui.theme.NexRitmeTheme
 )
 @Composable
 internal fun TrainerScreenPreview() {
-    NexRitmeTheme(
-        darkTheme = false
-    ) {
-        TrainerScreen()
+    NexRitmeTheme {
+        TrainerScreen(themeName = "Nyx", onThemeChange = {})
     }
 }

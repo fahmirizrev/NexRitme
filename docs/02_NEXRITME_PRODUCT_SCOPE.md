@@ -9,7 +9,7 @@
 | My Exercise | Continuous ascending-then-descending sequence of selected subdivisions 1–8 with configurable measures per subdivision |
 | Polyrhythm | Two independent pulse layers (2–8 each) over one shared metronome beat; Metronome Click, Layer A Wood, Layer B Block; independent layer toggles |
 | Feedback | Frame-synchronized visual beat/step progress and audio playback through the custom `AudioTrack` engine |
-| Navigation and identity | Modal navigation drawer with three trainer modes, About dialog with `BuildConfig.VERSION_NAME` and FRIZDEV identity, branded splash and launcher icon |
+| Navigation and identity | Bottom bar with Basic, Exercise, Polyrhythm and Analyzer tabs; Settings modal with Theme dropdown and About dialog (`BuildConfig.VERSION_NAME`, FRIZDEV identity); branded splash and launcher icon |
 
 These are baseline capabilities evidenced by release documentation and static source at `0179a7f`. Device-specific behavior and edge cases remain subject to verification.
 

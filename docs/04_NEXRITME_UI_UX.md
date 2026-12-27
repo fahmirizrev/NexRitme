@@ -7,8 +7,8 @@ Preserve the released fit-to-screen Compose UI and interaction model. Reference 
 | ID | Surface | Protected contract |
 | --- | --- | --- |
 | UX-SPL-01 | Splash | Android Core SplashScreen installed in `MainActivity.onCreate` with the branded starting theme. |
-| UX-NAV-01 | Navigation drawer | Modal drawer at 55% width with tree-style mode items (`├──`, `└──`), selected-mode highlight, and About entry. |
-| UX-HDR-01 | Header | Mode title and menu button that opens the drawer. |
+| UX-NAV-01 | Bottom bar | Edge-to-edge Basic, Exercise, Polyrhythm, Analyzer tabs with an indicator over the selected label; Analyzer turns red while LIVE listening. |
+| UX-HDR-01 | Header | Full-width header: gear opening the Settings modal (Theme dropdown, About), NexRitme title, time-signature dropdown. Six Greek-named themes (Nyx default, Thalassa, Chloris, Helios, Selene, Eos); all modals use the active theme background. |
 | UX-TEM-01 | Tempo | Section label, −/BPM/+ row, time-signature dropdown aligned to the right, and 40–240 BPM slider snapped to 5 BPM steps with haptic ticks. |
 | UX-BAS-01 | Basic | Subdivision selection 1–8, metronome and guide sound dropdowns, and enable switches. |
 | UX-EXE-01 | My Exercise | Two-row grid of subdivision toggles 1–8, measures-per-subdivision control and current sequence progress. |

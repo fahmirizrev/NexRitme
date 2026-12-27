@@ -1,27 +1,28 @@
 package com.nexritme.app.ui.shell
 
-import android.app.Activity
 import android.os.SystemClock
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DrawerValue
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalDrawerSheet
-import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -29,12 +30,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -42,41 +46,33 @@ import androidx.compose.ui.unit.sp
 import com.nexritme.app.audio.GuideSoundMode
 import com.nexritme.app.audio.MetronomeSoundMode
 import com.nexritme.app.audio.PolyrhythmAudioOptions
-import com.nexritme.app.RhythmAnalyzerActivity
 import com.nexritme.app.audio.RhythmAudioEngine
 import com.nexritme.app.audio.RhythmAudioOptions
 import com.nexritme.app.audio.RhythmAudioTiming
 import com.nexritme.app.audio.TimeSignature
 import com.nexritme.app.TrainerMode
 import com.nexritme.app.tempo.TapTempo
-import com.nexritme.app.ui.audio.AudioControls
-import com.nexritme.app.ui.audio.PolyrhythmAudioControls
-import com.nexritme.app.ui.basic.SubdivisionSection
+import com.nexritme.app.ui.analyzer.AnalyzerSection
+import com.nexritme.app.ui.analyzer.LiveRed
 import com.nexritme.app.ui.drawer.AboutDialog
-import com.nexritme.app.ui.drawer.DrawerTreeItem
-import com.nexritme.app.ui.exercise.MyExerciseSection
 import com.nexritme.app.ui.polyrhythm.PolyrhythmPracticeSection
-import com.nexritme.app.ui.polyrhythm.PolyrhythmSection
 import com.nexritme.app.ui.practice.PracticeSection
-import com.nexritme.app.ui.tempo.TempoSection
-import com.nexritme.app.ui.tempo.TrainerHeader
+import com.nexritme.app.ui.settings.SettingsDialog
+import com.nexritme.app.ui.tempo.TapTempoDialog
 import com.nexritme.app.ui.update.UpdateHost
-import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TrainerScreen(
-
+    themeName: String,
+    onThemeChange: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var trainerMode by remember {
         mutableStateOf(TrainerMode.BASIC)
     }
-
-    val drawerState = rememberDrawerState(
-        initialValue = DrawerValue.Closed
-    )
-    val coroutineScope = rememberCoroutineScope()
 
     var bpm by remember { mutableIntStateOf(60) }
     var tapSession by remember { mutableStateOf(TapTempo.Session()) }
@@ -140,70 +136,12 @@ internal fun TrainerScreen(
     var showAboutDialog by remember {
         mutableStateOf(false)
     }
+    var showSettings by remember { mutableStateOf(false) }
+    var showTapTempo by remember { mutableStateOf(false) }
+    var analyzerLive by remember { mutableStateOf(false) }
 
 
     val context = LocalContext.current
-
-    val rhythmAnalyzerLauncher =
-        rememberLauncherForActivityResult(
-            contract =
-                ActivityResultContracts
-                    .StartActivityForResult()
-        ) { result ->
-            if (
-                result.resultCode ==
-                Activity.RESULT_OK
-            ) {
-                result.data?.let { data ->
-                    bpm =
-                        data.getIntExtra(
-                            RhythmAnalyzerActivity
-                                .EXTRA_BPM,
-                            bpm
-                        )
-                            .coerceIn(
-                                40,
-                                240
-                            )
-
-                    val numerator =
-                        data.getIntExtra(
-                            RhythmAnalyzerActivity
-                                .EXTRA_NUMERATOR,
-                            timeSignature
-                                .numerator
-                        )
-
-                    val denominator =
-                        data.getIntExtra(
-                            RhythmAnalyzerActivity
-                                .EXTRA_DENOMINATOR,
-                            timeSignature
-                                .denominator
-                        )
-
-                    if (
-                        numerator in
-                        TimeSignature
-                            .MIN_NUMERATOR..
-                        TimeSignature
-                            .MAX_NUMERATOR &&
-                        denominator in
-                        TimeSignature
-                            .SUPPORTED_DENOMINATORS
-                    ) {
-                        timeSignature =
-                            TimeSignature(
-                                numerator =
-                                    numerator,
-                                denominator =
-                                    denominator
-                            )
-                    }
-                }
-            }
-        }
-
 
     val audioEngine = remember(context) {
         RhythmAudioEngine(
@@ -248,6 +186,10 @@ internal fun TrainerScreen(
             TrainerMode.POLYRHYTHM -> {
                 1
             }
+
+            TrainerMode.ANALYZER -> {
+                subdivision
+            }
         }
 
     DisposableEffect(audioEngine) {
@@ -291,7 +233,7 @@ internal fun TrainerScreen(
         polyrhythmLayerA,
         polyrhythmLayerB
     ) {
-        if (isRunning) {
+        if (isRunning && trainerMode != TrainerMode.ANALYZER) {
             if (
                 trainerMode ==
                 TrainerMode.POLYRHYTHM
@@ -321,6 +263,10 @@ internal fun TrainerScreen(
                             TrainerMode.POLYRHYTHM -> {
                                 1
                             }
+
+                            TrainerMode.ANALYZER -> {
+                                subdivision
+                            }
                         },
                     timeSignature =
                         timeSignature,
@@ -337,6 +283,10 @@ internal fun TrainerScreen(
                             }
 
                             TrainerMode.POLYRHYTHM -> {
+                                null
+                            }
+
+                            TrainerMode.ANALYZER -> {
                                 null
                             }
                         },
@@ -418,6 +368,10 @@ internal fun TrainerScreen(
 
                 TrainerMode.POLYRHYTHM -> {
                     1
+                }
+
+                TrainerMode.ANALYZER -> {
+                    subdivision
                 }
             }
 
@@ -545,424 +499,556 @@ internal fun TrainerScreen(
         onDismissRequest = { showAboutDialog = false }
     )
 
-    UpdateHost()
+    if (showSettings) {
+        SettingsDialog(
+            themeName = themeName,
+            onThemeChange = onThemeChange,
+            onAboutClick = {
+                showSettings = false
+                showAboutDialog = true
+            },
+            onDismiss = { showSettings = false }
+        )
+    }
 
-    ModalNavigationDrawer(
-        drawerState = drawerState, drawerContent = {
-            ModalDrawerSheet(
-                modifier = Modifier.fillMaxWidth(0.55f)
-            ) {
-                Column(
-                    modifier = Modifier.padding(
-                        horizontal = 24.dp,
-                        vertical = 20.dp
-                    )
-                ) {
-                    Text(
-                        text = "NexRitme",
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-
-                    Spacer(modifier = Modifier.height(2.dp))
-
-                    Text(
-                        text = "Rhythm Trainer",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Normal
-                    )
-                }
-
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.outlineVariant
+    if (showTapTempo) {
+        TapTempoDialog(
+            bpm = bpm,
+            tapCount = tapSession.tapCount,
+            onTap = {
+                val updatedSession = TapTempo.registerTap(
+                    session = tapSession,
+                    timestampMillis = SystemClock.uptimeMillis()
                 )
+                tapSession = updatedSession
+                TapTempo.bpmForSession(updatedSession)?.let { bpm = it }
+            },
+            onDismissRequest = { showTapTempo = false }
+        )
+    }
 
-                Text(
-                    text = "TRAINING",
-                    modifier = Modifier.padding(
-                        horizontal = 28.dp, vertical = 6.dp
-                    ),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 1.sp
-                )
+    UpdateHost(isPlaying = isRunning)
 
-                DrawerTreeItem(
-                    branch = "├──",
-                    label = "Basic",
-                    selected = trainerMode == TrainerMode.BASIC,
-                    onClick = {
-                        if (trainerMode != TrainerMode.BASIC) {
-                            isRunning = false
-                            activeStep = -1
-                            trainerMode = TrainerMode.BASIC
-                        }
-
-                        coroutineScope.launch {
-                            drawerState.close()
-                        }
-                    })
-
-                DrawerTreeItem(
-                    branch = "├──",
-                    label = "My Exercise",
-                    selected =
-                        trainerMode == TrainerMode.MY_EXERCISE,
-                    onClick = {
-                        if (
-                            trainerMode !=
-                            TrainerMode.MY_EXERCISE
-                        ) {
-                            isRunning = false
-                            activeStep = -1
-                            trainerMode =
-                                TrainerMode.MY_EXERCISE
-                            myExerciseSubdivision =
-                                myExerciseSequence
-                                    .firstOrNull() ?: 1
-                            myExerciseMeasure = 1
-                        }
-
-                        coroutineScope.launch {
-                            drawerState.close()
-                        }
-                    })
-
-                DrawerTreeItem(
-                    branch = "└──",
-                    label = "Polyrhythm",
-                    isLast = true,
-                    selected =
-                        trainerMode ==
-                                TrainerMode.POLYRHYTHM,
-                    onClick = {
-                        if (
-                            trainerMode !=
-                            TrainerMode.POLYRHYTHM
-                        ) {
-                            isRunning = false
-                            activeStep = -1
-                            trainerMode =
-                                TrainerMode.POLYRHYTHM
-                        }
-
-                        coroutineScope.launch {
-                            drawerState.close()
-                        }
-                    })
-
-                Spacer(
-                    modifier = Modifier.weight(1f)
-                )
-
-                TextButton(
-                    onClick = {
-                        coroutineScope.launch {
-                            drawerState.close()
-                            showAboutDialog = true
-                        }
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp),
-                    contentPadding = PaddingValues(
-                        horizontal = 28.dp
-                    )
-                ) {
-                    Text(
-                        text = "About",
-                        modifier = Modifier.fillMaxWidth(),
-                        color =
-                            MaterialTheme.colorScheme
-                                .onSurface,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
-                        textAlign = TextAlign.Start
-                    )
-                }
-            }
-        }) {
-        Column(
-            modifier = modifier.fillMaxSize().padding(
-                horizontal = 20.dp, vertical = 14.dp
-            )
+    Column(
+        modifier = modifier.fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .statusBarsPadding()
+    ) {
+        // Header full width, edge to edge: gear, title, time signature.
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            TrainerHeader(
-                currentMode = trainerMode, onMenuClick = {
-                    coroutineScope.launch {
-                        drawerState.open()
-                    }
-                })
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            TempoSection(
-                bpm = bpm,
-                timeSignature = timeSignature,
-                tapCount = tapSession.tapCount,
-                onBpmChange = { bpm = it.coerceIn(40, 240) },
-                onTimeSignatureChange = { selectedTimeSignature ->
-                    timeSignature = selectedTimeSignature
-                },
-                onOpenTapTempo = {
-                    tapSession = TapTempo.Session()
-                },
-                onTap = {
-                    val updatedSession =
-                        TapTempo.registerTap(
-                            session = tapSession,
-                            timestampMillis =
-                                SystemClock.uptimeMillis()
-                        )
-
-                    tapSession = updatedSession
-
-                    TapTempo.bpmForSession(updatedSession)
-                        ?.let { tappedBpm ->
-                            bpm = tappedBpm
-                        }
-                })
-
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant
+            Text(
+                "⚙", fontSize = 20.sp, color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.clickable { showSettings = true }.padding(end = 8.dp)
             )
+            Text(
+                "NexRitme", fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+            TimeSignatureCell(timeSignature) { timeSignature = it }
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            when (trainerMode) {
-                TrainerMode.BASIC -> {
-                    SubdivisionSection(
-                        selectedSubdivision = subdivision,
-                        onSubdivisionSelected = {
-                            subdivision = it
-                        }
-                    )
-                }
-
-                TrainerMode.MY_EXERCISE -> {
-                    MyExerciseSection(
-                        selectedSubdivisions =
-                            myExerciseSubdivisions,
-                        currentSubdivision =
-                            myExerciseSubdivision,
-                        currentMeasure =
-                            myExerciseMeasure,
-                        measuresPerSubdivision =
-                            myExerciseMeasuresPerSubdivision,
-                        isRunning = isRunning,
-                        onSubdivisionToggle = { selectedSubdivision ->
-                            val updatedSubdivisions =
-                                if (
-                                    selectedSubdivision in
-                                    myExerciseSubdivisions
-                                ) {
-                                    myExerciseSubdivisions -
-                                            selectedSubdivision
-                                } else {
-                                    myExerciseSubdivisions +
-                                            selectedSubdivision
+        // Subdivision strip, edge to edge; hidden in Polyrhythm and Analyzer.
+        if (trainerMode == TrainerMode.BASIC || trainerMode == TrainerMode.MY_EXERCISE) {
+            Row(modifier = Modifier.fillMaxWidth()) {
+                for (n in 1..8) {
+                    val selected = if (trainerMode == TrainerMode.MY_EXERCISE) {
+                        n in myExerciseSubdivisions
+                    } else {
+                        n == subdivision
+                    }
+                    val nowPlaying = trainerMode == TrainerMode.MY_EXERCISE &&
+                        isRunning && n == myExerciseSubdivision
+                    Box(
+                        modifier = Modifier.weight(1f).height(46.dp)
+                            .background(
+                                when {
+                                    nowPlaying -> MaterialTheme.colorScheme.primary
+                                    selected -> MaterialTheme.colorScheme.primaryContainer
+                                    else -> Color.Transparent
                                 }
-
-                            myExerciseSubdivisions =
-                                updatedSubdivisions
-
-                            if (!isRunning) {
-                                myExerciseSubdivision =
-                                    updatedSubdivisions
-                                        .minOrNull() ?: 1
+                            )
+                            .clickable {
+                                if (trainerMode == TrainerMode.MY_EXERCISE) {
+                                    val updated = if (n in myExerciseSubdivisions) {
+                                        (myExerciseSubdivisions - n).ifEmpty { setOf(n) }
+                                    } else {
+                                        myExerciseSubdivisions + n
+                                    }
+                                    myExerciseSubdivisions = updated
+                                    if (!isRunning) {
+                                        myExerciseSubdivision = updated.minOrNull() ?: 1
+                                    }
+                                } else {
+                                    subdivision = n
+                                }
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "$n", fontSize = 15.sp,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            color = when {
+                                nowPlaying -> MaterialTheme.colorScheme.onPrimary
+                                selected -> MaterialTheme.colorScheme.primary
+                                else -> MaterialTheme.colorScheme.onSurfaceVariant
                             }
-                        },
-                        onMeasuresChange = { measures ->
-                            myExerciseMeasuresPerSubdivision =
-                                measures.coerceIn(1, 8)
-                        }
-                    )
-                }
-
-                TrainerMode.POLYRHYTHM -> {
-                    PolyrhythmSection(
-                        layerA = polyrhythmLayerA,
-                        layerB = polyrhythmLayerB,
-                        isRunning = isRunning,
-                        onLayerAChange = {
-                            polyrhythmLayerA =
-                                it.coerceIn(2, 8)
-                        },
-                        onLayerBChange = {
-                            polyrhythmLayerB =
-                                it.coerceIn(2, 8)
-                        }
-                    )
+                        )
+                    }
+                    if (n < 8) {
+                        Box(
+                            Modifier.width(1.dp).height(46.dp)
+                                .background(MaterialTheme.colorScheme.outlineVariant)
+                        )
+                    }
                 }
             }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            if (trainerMode == TrainerMode.MY_EXERCISE) {
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    ControlCell("−", Modifier.weight(1f)) {
+                        myExerciseMeasuresPerSubdivision =
+                            (myExerciseMeasuresPerSubdivision - 1).coerceAtLeast(1)
+                    }
+                    CellDivider()
+                    Box(
+                        Modifier.weight(2f).height(50.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "$myExerciseMeasuresPerSubdivision measures each",
+                            fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    CellDivider()
+                    ControlCell("+", Modifier.weight(1f)) {
+                        myExerciseMeasuresPerSubdivision =
+                            (myExerciseMeasuresPerSubdivision + 1).coerceAtMost(8)
+                    }
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            }
+        }
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant
+        if (trainerMode == TrainerMode.ANALYZER) {
+            AnalyzerSection(
+                live = analyzerLive,
+                onLiveChange = { analyzerLive = it },
+                onUse = { segment ->
+                    bpm = segment.bpm.coerceIn(40, 240)
+                    timeSignature = segment.timeSignature
+                    trainerMode = TrainerMode.BASIC
+                }
             )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            if (
-                trainerMode ==
-                TrainerMode.POLYRHYTHM
+        } else {
+            // Hero: the metronome number is the main focus; in Polyrhythm
+            // the ratio is the hero and BPM sits below it.
+            Column(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
             ) {
+                if (trainerMode == TrainerMode.POLYRHYTHM) {
+                    Text(
+                        "$polyrhythmLayerA : $polyrhythmLayerB", fontSize = 96.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.onBackground, lineHeight = 96.sp
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "−", fontSize = 20.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .clickable {
+                                    polyrhythmLayerA = (polyrhythmLayerA - 1).coerceAtLeast(2)
+                                }
+                                .padding(horizontal = 10.dp)
+                        )
+                        Text(
+                            "Layer A", fontSize = 13.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            "+", fontSize = 20.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .clickable {
+                                    polyrhythmLayerA = (polyrhythmLayerA + 1).coerceAtMost(8)
+                                }
+                                .padding(horizontal = 10.dp)
+                        )
+                        Spacer(Modifier.width(24.dp))
+                        Text(
+                            "−", fontSize = 20.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .clickable {
+                                    polyrhythmLayerB = (polyrhythmLayerB - 1).coerceAtLeast(2)
+                                }
+                                .padding(horizontal = 10.dp)
+                        )
+                        Text(
+                            "Layer B", fontSize = 13.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            "+", fontSize = 20.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .clickable {
+                                    polyrhythmLayerB = (polyrhythmLayerB + 1).coerceAtMost(8)
+                                }
+                                .padding(horizontal = 10.dp)
+                        )
+                    }
+                    Spacer(Modifier.height(18.dp))
+                }
+                Text(
+                    "$bpm",
+                    fontSize = if (trainerMode == TrainerMode.POLYRHYTHM) 44.sp else 120.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    lineHeight = if (trainerMode == TrainerMode.POLYRHYTHM) 44.sp else 120.sp,
+                    modifier = Modifier.clickable {
+                        tapSession = TapTempo.Session()
+                        showTapTempo = true
+                    }
+                )
+                Text(
+                    "BPM", fontSize = 12.sp, letterSpacing = 3.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "TAP TEMPO", fontSize = 11.sp, letterSpacing = 2.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable {
+                        tapSession = TapTempo.Session()
+                        showTapTempo = true
+                    }
+                )
+            }
+
+            if (trainerMode == TrainerMode.POLYRHYTHM) {
                 PolyrhythmPracticeSection(
                     layerA = polyrhythmLayerA,
                     layerB = polyrhythmLayerB,
-                    activeLayerA =
-                        activePolyrhythmLayerA,
-                    activeLayerB =
-                        activePolyrhythmLayerB,
-                    timeSignature =
-                        timeSignature,
-                    currentBeatIndex =
-                        currentBeatIndex,
+                    activeLayerA = activePolyrhythmLayerA,
+                    activeLayerB = activePolyrhythmLayerB,
+                    timeSignature = timeSignature,
+                    currentBeatIndex = currentBeatIndex,
                     isRunning = isRunning,
-                    modifier =
-                        Modifier.weight(1f)
+                    modifier = Modifier.padding(horizontal = 16.dp)
                 )
             } else {
                 PracticeSection(
-                    subdivision =
-                        displayedSubdivision,
+                    subdivision = displayedSubdivision,
                     activeStep = activeStep,
-                    timeSignature =
-                        timeSignature,
-                    currentBeatIndex =
-                        currentBeatIndex,
-                    modifier =
-                        Modifier.weight(1f)
+                    timeSignature = timeSignature,
+                    currentBeatIndex = currentBeatIndex,
+                    modifier = Modifier.padding(horizontal = 16.dp)
                 )
             }
 
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            if (
-                trainerMode ==
-                TrainerMode.POLYRHYTHM
-            ) {
-                PolyrhythmAudioControls(
-                    metronomeEnabled =
-                        polyrhythmMetronomeEnabled,
-                    layerAEnabled =
-                        polyrhythmLayerAEnabled,
-                    layerBEnabled =
-                        polyrhythmLayerBEnabled,
-                    onMetronomeChanged = {
-                        polyrhythmMetronomeEnabled =
-                            it
-                    },
-                    onLayerAChanged = {
-                        polyrhythmLayerAEnabled =
-                            it
-                    },
-                    onLayerBChanged = {
-                        polyrhythmLayerBEnabled =
-                            it
-                    }
-                )
-            } else {
-                AudioControls(
-                    metronomeEnabled =
-                        metronomeEnabled,
-                    metronomeSound =
-                        metronomeSound,
-                    onMetronomeChanged = {
-                        metronomeEnabled = it
-                    },
-                    onMetronomeSoundChanged = {
-                        metronomeSound = it
-                    },
-                    guideEnabled = guideEnabled,
-                    guideSound = guideSound,
-                    onGuideChanged = {
-                        guideEnabled = it
-                    },
-                    onGuideSoundChanged = {
-                        guideSound = it
-                    }
-                )
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Button(
-                onClick = {
-                    if (isRunning) {
-                        isRunning = false
-                    } else {
-                        when (trainerMode) {
-                            TrainerMode.BASIC -> {
-                                Unit
-                            }
-
-                            TrainerMode.MY_EXERCISE -> {
-                                myExerciseSubdivision =
-                                    myExerciseSequence
-                                        .firstOrNull() ?: 1
-                                myExerciseMeasure = 1
-                            }
-
-                            TrainerMode.POLYRHYTHM -> {
-                                activePolyrhythmLayerA = 0
-                                activePolyrhythmLayerB = 0
-                            }
-                        }
-
-                        isRunning = true
-
+            // Tempo slider, full bleed, square thumb and track.
+            val haptic = LocalHapticFeedback.current
+            Slider(
+                value = bpm.toFloat(),
+                onValueChange = { raw ->
+                    val snapped = ((raw / 5f).roundToInt() * 5).coerceIn(40, 240)
+                    if (snapped != bpm) {
+                        haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                        bpm = snapped
                     }
                 },
-                enabled =
-                    trainerMode != TrainerMode.MY_EXERCISE ||
-                            myExerciseSequence.isNotEmpty(),
-                modifier = Modifier.fillMaxWidth().height(48.dp),
-                shape = RoundedCornerShape(10.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.primary
-                )
+                valueRange = 40f..240f,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                colors = SliderDefaults.colors(
+                    thumbColor = MaterialTheme.colorScheme.primary,
+                    activeTrackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.72f),
+                    inactiveTrackColor = MaterialTheme.colorScheme.outlineVariant
+                ),
+                thumb = {
+                    Box(
+                        Modifier.width(10.dp).height(22.dp)
+                            .background(MaterialTheme.colorScheme.primary)
+                    )
+                },
+                track = { state ->
+                    val fraction = (state.value - 40f) / 200f
+                    Box(
+                        Modifier.fillMaxWidth().height(4.dp)
+                            .background(MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Box(
+                            Modifier.fillMaxWidth(fraction).height(4.dp)
+                                .background(
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
+                                )
+                        )
+                    }
+                }
+            )
+
+            // Control bar: no switches; None lives inside the dropdowns and
+            // is disabled when the other side is already None.
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Row(modifier = Modifier.fillMaxWidth()) {
+                ControlCell("−", Modifier.weight(1f)) { bpm = (bpm - 1).coerceAtLeast(40) }
+                CellDivider()
+                if (trainerMode == TrainerMode.POLYRHYTHM) {
+                    SoundCell(
+                        label = if (polyrhythmMetronomeEnabled) "Click" else "None",
+                        options = listOf("Click", "None"),
+                        noneDisabled = !polyrhythmLayerAEnabled && !polyrhythmLayerBEnabled,
+                        modifier = Modifier.weight(1.2f)
+                    ) { polyrhythmMetronomeEnabled = it != "None" }
+                    CellDivider()
+                    SoundCell(
+                        label = if (polyrhythmLayerAEnabled) "Wood" else "None",
+                        options = listOf("Wood", "None"),
+                        noneDisabled = !polyrhythmMetronomeEnabled && !polyrhythmLayerBEnabled,
+                        modifier = Modifier.weight(1.2f)
+                    ) { polyrhythmLayerAEnabled = it != "None" }
+                    CellDivider()
+                    SoundCell(
+                        label = if (polyrhythmLayerBEnabled) "Block" else "None",
+                        options = listOf("Block", "None"),
+                        noneDisabled = !polyrhythmMetronomeEnabled && !polyrhythmLayerAEnabled,
+                        modifier = Modifier.weight(1.2f)
+                    ) { polyrhythmLayerBEnabled = it != "None" }
+                } else {
+                    SoundCell(
+                        label = if (metronomeEnabled) metronomeSound.label else "None",
+                        options = MetronomeSoundMode.entries.map { it.label } + "None",
+                        noneDisabled = !guideEnabled,
+                        modifier = Modifier.weight(1.6f)
+                    ) { selected ->
+                        if (selected == "None") {
+                            metronomeEnabled = false
+                        } else {
+                            metronomeEnabled = true
+                            metronomeSound = MetronomeSoundMode.entries
+                                .first { it.label == selected }
+                        }
+                    }
+                    CellDivider()
+                    SoundCell(
+                        label = if (guideEnabled) guideSound.label else "None",
+                        options = GuideSoundMode.entries.map { it.label } + "None",
+                        noneDisabled = !metronomeEnabled,
+                        modifier = Modifier.weight(1.6f)
+                    ) { selected ->
+                        if (selected == "None") {
+                            guideEnabled = false
+                        } else {
+                            guideEnabled = true
+                            guideSound = GuideSoundMode.entries
+                                .first { it.label == selected }
+                        }
+                    }
+                }
+                CellDivider()
+                ControlCell("+", Modifier.weight(1f)) { bpm = (bpm + 1).coerceAtMost(240) }
+            }
+
+            // START bar.
+            Box(
+                modifier = Modifier.fillMaxWidth().height(58.dp)
+                    .background(MaterialTheme.colorScheme.primary)
+                    .clickable {
+                        if (isRunning) {
+                            isRunning = false
+                        } else {
+                            when (trainerMode) {
+                                TrainerMode.BASIC, TrainerMode.ANALYZER -> Unit
+                                TrainerMode.MY_EXERCISE -> {
+                                    myExerciseSubdivision =
+                                        myExerciseSequence.firstOrNull() ?: 1
+                                    myExerciseMeasure = 1
+                                }
+                                TrainerMode.POLYRHYTHM -> {
+                                    activePolyrhythmLayerA = 0
+                                    activePolyrhythmLayerB = 0
+                                }
+                            }
+                            isRunning = true
+                        }
+                    },
+                contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = when {
-                        isRunning -> {
-                            "■  STOP"
-                        }
+                    if (isRunning) "■ STOP" else "▶ START", fontSize = 16.sp,
+                    fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp,
+                    color = MaterialTheme.colorScheme.onPrimary
+                )
+            }
+        }
 
-                        trainerMode ==
-                                TrainerMode.MY_EXERCISE -> {
-                            "▶  START MY EXERCISE"
+        // Bottom bar.
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .background(MaterialTheme.colorScheme.background)
+                .navigationBarsPadding()
+        ) {
+            for (mode in TrainerMode.entries) {
+                val selected = mode == trainerMode
+                val liveTab = analyzerLive && mode == TrainerMode.ANALYZER
+                Column(
+                    modifier = Modifier.weight(1f)
+                        .clickable {
+                            if (mode != trainerMode) {
+                                isRunning = false
+                                activeStep = -1
+                                if (mode == TrainerMode.MY_EXERCISE) {
+                                    myExerciseSubdivision =
+                                        myExerciseSequence.firstOrNull() ?: 1
+                                    myExerciseMeasure = 1
+                                }
+                                trainerMode = mode
+                            }
                         }
+                        .padding(vertical = 14.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Box(
+                        Modifier.width(28.dp).height(2.dp).background(
+                            when {
+                                liveTab -> LiveRed
+                                selected -> MaterialTheme.colorScheme.primary
+                                else -> Color.Transparent
+                            }
+                        )
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        mode.label, fontSize = 13.sp,
+                        fontWeight = if (selected || liveTab) FontWeight.Bold
+                        else FontWeight.Medium,
+                        color = when {
+                            liveTab -> LiveRed
+                            selected -> MaterialTheme.colorScheme.onBackground
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
 
-                        trainerMode ==
-                                TrainerMode.POLYRHYTHM -> {
-                            "▶  START POLYRHYTHM"
-                        }
-
-                        else -> {
-                            "▶  START PRACTICE"
-                        }
-                    }, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.5.sp
+@Composable
+private fun TimeSignatureCell(
+    timeSignature: TimeSignature,
+    onSelect: (TimeSignature) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        Text(
+            "${timeSignature.label} ▾", fontSize = 13.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.clickable { expanded = true }.padding(start = 8.dp)
+        )
+        DropdownMenu(
+            expanded = expanded,
+            containerColor = MaterialTheme.colorScheme.background,
+            onDismissRequest = { expanded = false }
+        ) {
+            Text(
+                "Numerator", fontSize = 11.sp, letterSpacing = 1.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+            for (n in TimeSignature.MIN_NUMERATOR..TimeSignature.MAX_NUMERATOR) {
+                DropdownMenuItem(
+                    text = { Text("$n/${timeSignature.denominator}") },
+                    onClick = {
+                        onSelect(TimeSignature(n, timeSignature.denominator))
+                        expanded = false
+                    }
+                )
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Text(
+                "Denominator", fontSize = 11.sp, letterSpacing = 1.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+            for (d in TimeSignature.SUPPORTED_DENOMINATORS) {
+                DropdownMenuItem(
+                    text = { Text("${timeSignature.numerator}/$d") },
+                    onClick = {
+                        onSelect(TimeSignature(timeSignature.numerator, d))
+                        expanded = false
+                    }
                 )
             }
         }
     }
+}
+
+@Composable
+private fun SoundCell(
+    label: String,
+    options: List<String>,
+    noneDisabled: Boolean,
+    modifier: Modifier,
+    onSelect: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Box(modifier.height(50.dp)) {
+        Box(
+            Modifier.fillMaxSize().clickable { expanded = true },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                "$label ▾", fontSize = 14.sp,
+                color = if (label == "None") {
+                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                }
+            )
+        }
+        DropdownMenu(
+            expanded = expanded,
+            containerColor = MaterialTheme.colorScheme.background,
+            onDismissRequest = { expanded = false }
+        ) {
+            for (option in options) {
+                DropdownMenuItem(
+                    text = { Text(option) },
+                    enabled = !(option == "None" && noneDisabled),
+                    onClick = {
+                        onSelect(option)
+                        expanded = false
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ControlCell(label: String, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.height(50.dp).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(label, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
+    }
+}
+
+@Composable
+private fun CellDivider() {
+    Box(
+        Modifier.width(1.dp).height(50.dp)
+            .background(MaterialTheme.colorScheme.outlineVariant)
+    )
 }

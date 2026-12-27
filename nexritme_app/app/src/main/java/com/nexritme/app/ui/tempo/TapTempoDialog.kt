@@ -1,9 +1,7 @@
 package com.nexritme.app.ui.tempo
 
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -11,7 +9,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -37,58 +34,9 @@ import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.delay
 
 
-@Composable
-internal fun TapTempoButton(
-    bpm: Int,
-    tapCount: Int,
-    onOpen: () -> Unit,
-    onTap: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    var showDialog by remember { mutableStateOf(false) }
-
-    Box(
-        modifier = modifier.fillMaxWidth()
-    ) {
-        TextButton(
-            onClick = {
-                onOpen()
-                showDialog = true
-            },
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .border(
-                    width = 1.dp,
-                    color = MaterialTheme.colorScheme.outlineVariant,
-                    shape = RoundedCornerShape(10.dp)
-                ),
-            shape = RoundedCornerShape(10.dp),
-            contentPadding = PaddingValues(
-                horizontal = 20.dp,
-                vertical = 0.dp
-            )
-        ) {
-            Text(
-                text = "Tap",
-                color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
-    }
-
-    if (showDialog) {
-        TapTempoDialog(
-            bpm = bpm,
-            tapCount = tapCount,
-            onTap = onTap,
-            onDismissRequest = { showDialog = false }
-        )
-    }
-}
 
 @Composable
-private fun TapTempoDialog(
+internal fun TapTempoDialog(
     bpm: Int,
     tapCount: Int,
     onTap: () -> Unit,
@@ -110,6 +58,9 @@ private fun TapTempoDialog(
     }
 
     AlertDialog(
+        containerColor = MaterialTheme.colorScheme.background,
+        titleContentColor = MaterialTheme.colorScheme.onBackground,
+        textContentColor = MaterialTheme.colorScheme.onBackground,
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(
             dismissOnBackPress = true,
