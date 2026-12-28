@@ -664,15 +664,15 @@ internal fun TrainerScreen(
                         LayerStepCell("−", Modifier.weight(1f)) {
                             polyrhythmLayerA = (polyrhythmLayerA - 1).coerceAtLeast(2)
                         }
-                        CellDivider()
+                        CellDivider(56.dp)
                         LayerStepCell("+", Modifier.weight(1f)) {
                             polyrhythmLayerA = (polyrhythmLayerA + 1).coerceAtMost(8)
                         }
-                        CellDivider()
+                        CellDivider(56.dp)
                         LayerStepCell("−", Modifier.weight(1f)) {
                             polyrhythmLayerB = (polyrhythmLayerB - 1).coerceAtLeast(2)
                         }
-                        CellDivider()
+                        CellDivider(56.dp)
                         LayerStepCell("+", Modifier.weight(1f)) {
                             polyrhythmLayerB = (polyrhythmLayerB + 1).coerceAtMost(8)
                         }
@@ -1018,9 +1018,9 @@ private fun ControlCell(label: String, modifier: Modifier, onClick: () -> Unit) 
 }
 
 @Composable
-private fun CellDivider() {
+private fun CellDivider(height: androidx.compose.ui.unit.Dp = 50.dp) {
     Box(
-        Modifier.width(1.dp).height(50.dp)
+        Modifier.width(1.dp).height(height)
             .background(MaterialTheme.colorScheme.outlineVariant)
     )
 }
